@@ -1,0 +1,573 @@
+{
+  "NOTICE": "Not public API, DO NOT use this file",
+  "release_pages": {
+    "1": {
+      "etag": "\"56fcdc9b2746dff71b380d1ec6a44f21857359824b452d1cd97e71639cb867ab\"",
+      "data": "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",
+      "empty": false
+    },
+    "2": {
+      "etag": "\"ef0b200f23451d4ed211633c01a706cfe75afc0b3512842a3194480bf1ab7599\"",
+      "data": "H4sIALSEg2oC/4uOBQApu0wNAgAAAA==",
+      "empty": true
+    }
+  },
+  "asset_data": {
+    "149697247": {
+      "meta": {
+        "schema_version": 4,
+        "id": "smart_servertime",
+        "name": "SmartServerTime",
+        "version": "1.3.9",
+        "link": "https://github.com/kmcsr/smart_servertime_mcdr",
+        "authors": [
+          "zyxkad"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.0.0",
+          "kpi": ">=1.3.2",
+          "loginproxy": ">=0.6.9"
+        },
+        "requirements": [],
+        "description": {
+          "en_us": "A Minecraft Auto Start/Stop Plugin",
+          "zh_cn": "一个Minecraft自动停起服务器插件"
+        }
+      },
+      "size": 17861,
+      "hash_md5": "521261897f04b10cff7d22c69e98cabb",
+      "hash_sha256": "043b15ad4b7861f626f5c8188c5dc1590912d134fce905fc77fd3987f81cdff6",
+      "ttl": 100
+    },
+    "149695508": {
+      "meta": {
+        "schema_version": 4,
+        "id": "smart_servertime",
+        "name": "SmartServerTime",
+        "version": "1.3.8",
+        "link": "https://github.com/kmcsr/smart_servertime_mcdr",
+        "authors": [
+          "zyxkad"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.0.0",
+          "kpi": ">=1.3.2",
+          "loginproxy": ">=0.6.9"
+        },
+        "requirements": [],
+        "description": {
+          "en_us": "A Minecraft Auto Start/Stop Plugin",
+          "zh_cn": "一个Minecraft自动停起服务器插件"
+        }
+      },
+      "size": 17852,
+      "hash_md5": "6f7e30c7b637c011939369d8357b11ea",
+      "hash_sha256": "d713ad5fff77dabcf4c7760f6c91999d34e28da696aa62313ff394971c3664ec",
+      "ttl": 100
+    },
+    "149655626": {
+      "meta": {
+        "schema_version": 4,
+        "id": "smart_servertime",
+        "name": "SmartServerTime",
+        "version": "1.3.7",
+        "link": "https://github.com/kmcsr/smart_servertime_mcdr",
+        "authors": [
+          "zyxkad"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.0.0",
+          "kpi": ">=1.3.2",
+          "loginproxy": ">=0.6.9"
+        },
+        "requirements": [],
+        "description": {
+          "en_us": "A Minecraft Auto Start/Stop Plugin",
+          "zh_cn": "一个Minecraft自动停起服务器插件"
+        }
+      },
+      "size": 17839,
+      "hash_md5": "c998a1ecfc54803cc91e79a040bb89d5",
+      "hash_sha256": "a230f8b41b4df7556d3526671081728dfa65de28678a2e3693fcba63fb5ad0d3",
+      "ttl": 100
+    },
+    "149654991": {
+      "meta": {
+        "schema_version": 4,
+        "id": "smart_servertime",
+        "name": "SmartServerTime",
+        "version": "1.3.6",
+        "link": "https://github.com/kmcsr/smart_servertime_mcdr",
+        "authors": [
+          "zyxkad"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.0.0",
+          "kpi": ">=1.3.2",
+          "loginproxy": ">=0.6.6"
+        },
+        "requirements": [],
+        "description": {
+          "en_us": "A Minecraft Auto Start/Stop Plugin",
+          "zh_cn": "一个Minecraft自动停起服务器插件"
+        }
+      },
+      "size": 17849,
+      "hash_md5": "15c8022e464402c793293d6e94a63e7f",
+      "hash_sha256": "c0208499c0c13378ec02b9f4bac1e82af08bf780691c05eb23aedf7cfa98daf0",
+      "ttl": 100
+    },
+    "149654254": {
+      "meta": {
+        "schema_version": 4,
+        "id": "smart_servertime",
+        "name": "SmartServerTime",
+        "version": "1.3.5",
+        "link": "https://github.com/kmcsr/smart_servertime_mcdr",
+        "authors": [
+          "zyxkad"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.0.0",
+          "kpi": ">=1.3.2",
+          "loginproxy": ">=0.6.6"
+        },
+        "requirements": [],
+        "description": {
+          "en_us": "A Minecraft Auto Start/Stop Plugin",
+          "zh_cn": "一个Minecraft自动停起服务器插件"
+        }
+      },
+      "size": 17847,
+      "hash_md5": "5971446fc3d14be9e0b50eed75ec4cca",
+      "hash_sha256": "7895809a5d65c1b1d38c4c40970eb233d006b0c4e6b014219b1331d98148872a",
+      "ttl": 100
+    },
+    "149652990": {
+      "meta": {
+        "schema_version": 4,
+        "id": "smart_servertime",
+        "name": "SmartServerTime",
+        "version": "1.3.4",
+        "link": "https://github.com/kmcsr/smart_servertime_mcdr",
+        "authors": [
+          "zyxkad"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.0.0",
+          "kpi": ">=1.3.2",
+          "loginproxy": ">=0.6.6"
+        },
+        "requirements": [],
+        "description": {
+          "en_us": "A Minecraft Auto Start/Stop Plugin",
+          "zh_cn": "一个Minecraft自动停起服务器插件"
+        }
+      },
+      "size": 17846,
+      "hash_md5": "1ebbe7052f3d255abebb6a15f3b23c7c",
+      "hash_sha256": "d9346d48602ae522fe9bd69fe2e0c711ffa45e0c1d53749cbe40244eed11ed3c",
+      "ttl": 100
+    },
+    "149650606": {
+      "meta": {
+        "schema_version": 4,
+        "id": "smart_servertime",
+        "name": "SmartServerTime",
+        "version": "1.3.3",
+        "link": "https://github.com/kmcsr/smart_servertime_mcdr",
+        "authors": [
+          "zyxkad"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.0.0",
+          "kpi": ">=1.3.2",
+          "loginproxy": ">=0.6.6"
+        },
+        "requirements": [],
+        "description": {
+          "en_us": "A Minecraft Auto Start/Stop Plugin",
+          "zh_cn": "一个Minecraft自动停起服务器插件"
+        }
+      },
+      "size": 17846,
+      "hash_md5": "fb4ca750aec49db6d3b3bc3c8a4f07b1",
+      "hash_sha256": "8098d14d6d5dd95933d0da1d306d8d24923e21f0ff2aa8b265c21e367be54a9f",
+      "ttl": 100
+    },
+    "149647864": {
+      "meta": {
+        "schema_version": 4,
+        "id": "smart_servertime",
+        "name": "SmartServerTime",
+        "version": "1.3.2",
+        "link": "https://github.com/kmcsr/smart_servertime_mcdr",
+        "authors": [
+          "zyxkad"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.0.0",
+          "kpi": ">=1.3.2",
+          "loginproxy": ">=0.6.6"
+        },
+        "requirements": [],
+        "description": {
+          "en_us": "A Minecraft Auto Start/Stop Plugin",
+          "zh_cn": "一个Minecraft自动停起服务器插件"
+        }
+      },
+      "size": 17843,
+      "hash_md5": "9bacde8b118951b7362d649f2f520417",
+      "hash_sha256": "20ffeee912c3e57718f7fdd7eb73bbf12025f4e8f53e8a7d8ab20e9c00d64e12",
+      "ttl": 100
+    },
+    "149634029": {
+      "meta": {
+        "schema_version": 4,
+        "id": "smart_servertime",
+        "name": "SmartServerTime",
+        "version": "1.3.1",
+        "link": "https://github.com/kmcsr/smart_servertime_mcdr",
+        "authors": [
+          "zyxkad"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.0.0",
+          "kpi": ">=1.3.2",
+          "delayexe": ">=1.3.0",
+          "loginproxy": ">=0.4.0"
+        },
+        "requirements": [],
+        "description": {
+          "en_us": "A Minecraft Auto Start/Stop Plugin",
+          "zh_cn": "一个Minecraft自动停起服务器插件"
+        }
+      },
+      "size": 18003,
+      "hash_md5": "c1ebc08f6b84f49a28a51ad2f7e1c3f2",
+      "hash_sha256": "ba8bd1fe71336d7ac1ee5b9029e8d061d9b8a8e926bfaf7a66fe8dbda3596153",
+      "ttl": 100
+    },
+    "85909395": {
+      "meta": {
+        "schema_version": 4,
+        "id": "smart_servertime",
+        "name": "SmartServerTime",
+        "version": "1.3.0",
+        "link": "https://github.com/kmcsr/smart_servertime_mcdr",
+        "authors": [
+          "zyxkad"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.0.0",
+          "kpi": ">=1.3.0",
+          "delayexe": ">=1.3.0",
+          "loginproxy": ">=0.4.0"
+        },
+        "requirements": [],
+        "description": {
+          "en_us": "A Minecraft Auto Start/Stop Plugin",
+          "zh_cn": "一个Minecraft自动停起服务器插件"
+        }
+      },
+      "size": 17955,
+      "hash_md5": "4b172da68ad0c6edf6f4bac1b9552148",
+      "hash_sha256": "b6b9cfbab885322daec9301b6ef94d85bce1fd3fb5bc54a06b90b22365ea4b80",
+      "ttl": 100
+    },
+    "85492969": {
+      "meta": {
+        "schema_version": 4,
+        "id": "smart_servertime",
+        "name": "SmartServerTime",
+        "version": "1.2.4",
+        "link": "https://github.com/kmcsr/smart_servertime_mcdr",
+        "authors": [
+          "zyxkad"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.0.0",
+          "kpi": ">=1.2.0",
+          "delayexe": ">=1.2.1",
+          "loginproxy": ">=0.3.4"
+        },
+        "requirements": [],
+        "description": {
+          "en_us": "A Minecraft Auto Start/Stop Plugin",
+          "zh_cn": "一个Minecraft自动停起服务器插件"
+        }
+      },
+      "size": 17962,
+      "hash_md5": "7fb0984b276a3bf13f714e6ce12630f2",
+      "hash_sha256": "521f8a0b02eebc1e1ad90395f9dd541a7131d1129b323cf90b18b1477e5d1218",
+      "ttl": 100
+    },
+    "85336332": {
+      "meta": {
+        "schema_version": 4,
+        "id": "smart_servertime",
+        "name": "SmartServerTime",
+        "version": "1.2.3",
+        "link": "https://github.com/kmcsr/smart_servertime_mcdr",
+        "authors": [
+          "zyxkad"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.0.0",
+          "kpi": ">=1.2.0",
+          "delayexe": ">=1.2.1",
+          "loginproxy": ">=0.3.4"
+        },
+        "requirements": [],
+        "description": {
+          "en_us": "A Minecraft Auto Start/Stop Plugin",
+          "zh_cn": "一个Minecraft自动停起服务器插件"
+        }
+      },
+      "size": 17908,
+      "hash_md5": "8d8bc52cdac69511fe63cf3cc5944ec5",
+      "hash_sha256": "a379eb907d193515369f6762ea643e72a76775a23af6c9d9742f2a86fc1ff295",
+      "ttl": 100
+    },
+    "85335720": {
+      "meta": {
+        "schema_version": 4,
+        "id": "smart_servertime",
+        "name": "SmartServerTime",
+        "version": "1.2.2",
+        "link": "https://github.com/kmcsr/smart_servertime_mcdr",
+        "authors": [
+          "zyxkad"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.0.0",
+          "kpi": ">=1.2.0",
+          "delayexe": ">=1.2.1",
+          "loginproxy": ">=0.3.4"
+        },
+        "requirements": [],
+        "description": {
+          "en_us": "A Minecraft Auto Start/Stop Plugin",
+          "zh_cn": "一个Minecraft自动停起服务器插件"
+        }
+      },
+      "size": 17903,
+      "hash_md5": "b9e432fcb49fbbf9d81029ce001e4945",
+      "hash_sha256": "ddec82d73b9a80c06ba67f644d4558244000454491796ac4062c6afc45d891b0",
+      "ttl": 100
+    },
+    "85333294": {
+      "meta": {
+        "schema_version": 4,
+        "id": "smart_servertime",
+        "name": "SmartServerTime",
+        "version": "1.2.1",
+        "link": "https://github.com/kmcsr/smart_servertime_mcdr",
+        "authors": [
+          "zyxkad"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.0.0",
+          "kpi": ">=1.2.0",
+          "delayexe": ">=1.2.1",
+          "loginproxy": ">=0.3.3"
+        },
+        "requirements": [],
+        "description": {
+          "en_us": "A Minecraft Auto Start/Stop Plugin",
+          "zh_cn": "一个Minecraft自动停起服务器插件"
+        }
+      },
+      "size": 17895,
+      "hash_md5": "d1d5b43471251dd7ee8097b63c65c205",
+      "hash_sha256": "dc31d61275d6d797d391d1bbd13d1a512fa2bf0012d4d460399611a3e71abb57",
+      "ttl": 100
+    },
+    "81967658": {
+      "meta": {
+        "schema_version": 4,
+        "id": "smart_servertime",
+        "name": "SmartServerTime",
+        "version": "1.2.0",
+        "link": "https://github.com/kmcsr/smart_servertime_mcdr",
+        "authors": [
+          "zyxkad"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.0.0",
+          "kpi": ">=1.2.0",
+          "delayexe": ">=1.2.1",
+          "loginproxy": ">=0.3.0"
+        },
+        "requirements": [],
+        "description": {
+          "en_us": "A Minecraft Auto Start/Stop Plugin",
+          "zh_cn": "一个Minecraft自动停起服务器插件"
+        }
+      },
+      "size": 17934,
+      "hash_md5": "21bbfee511d55ddf94c8ab0de6777779",
+      "hash_sha256": "a3aeda97f95e159655b25d9d520f32b9edc8a0b2824375542fb56027d6c8355b",
+      "ttl": 100
+    },
+    "78210290": {
+      "meta": {
+        "schema_version": 4,
+        "id": "smart_servertime",
+        "name": "SmartServerTime",
+        "version": "1.1.0",
+        "link": "https://github.com/kmcsr/smart_servertime_mcdr",
+        "authors": [
+          "zyxkad"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.0.0",
+          "kpi": ">=1.0.1",
+          "delayexe": ">=1.2.1"
+        },
+        "requirements": [],
+        "description": {
+          "en_us": "A Minecraft Auto Start/Stop Plugin",
+          "zh_cn": "一个Minecraft自动停起服务器插件"
+        }
+      },
+      "size": 20654,
+      "hash_md5": "6f7d21063bb5259ddab13af8a2cdd73b",
+      "hash_sha256": "1654de0ccec52e3fdcf3c5cc6b79bdaf9b1c7bd387331b081e93c710ccb48491",
+      "ttl": 100
+    },
+    "65114731": {
+      "meta": {
+        "schema_version": 4,
+        "id": "smart_servertime",
+        "name": "SmartServerTime",
+        "version": "1.0.0",
+        "link": "https://github.com/kmcsr/smart_servertime_mcdr",
+        "authors": [
+          "zyxkad"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.0.0",
+          "delayexe": ">=1.1.0"
+        },
+        "requirements": [],
+        "description": {
+          "en_us": "A Minecraft Auto Start/Stop Plugin",
+          "zh_cn": "一个Minecraft自动停起服务器插件"
+        }
+      },
+      "size": 8378,
+      "hash_md5": "3c9021017a1c82b07fb30ec8efc6aeda",
+      "hash_sha256": "67aae1210f909c561a69ed482ffce0f1cf871cae8cc2e089de6a28327b393065",
+      "ttl": 100
+    },
+    "225479254": {
+      "meta": {
+        "schema_version": 4,
+        "id": "smart_servertime",
+        "name": "SmartServerTime",
+        "version": "1.3.10",
+        "link": "https://github.com/kmcsr/smart_servertime_mcdr",
+        "authors": [
+          "zyxkad"
+        ],
+        "dependencies": {
+          "mcdreforged": "^2.14.0",
+          "kpi": "~1.5.0",
+          "loginproxy": ">=0.6.9"
+        },
+        "requirements": [],
+        "description": {
+          "en_us": "A Minecraft Auto Start/Stop Plugin",
+          "zh_cn": "一个Minecraft自动停起服务器插件"
+        }
+      },
+      "size": 17992,
+      "hash_md5": "ec03958d1122053a71968ea7b4f63a87",
+      "hash_sha256": "48dd40640599cfc9e2184285cd7df2667301e69cb517819f62354534b9bc4d64",
+      "ttl": 100
+    },
+    "226967983": {
+      "meta": {
+        "schema_version": 4,
+        "id": "smart_servertime",
+        "name": "SmartServerTime",
+        "version": "1.4.0",
+        "link": "https://github.com/kmcsr/smart_servertime_mcdr",
+        "authors": [
+          "zyxkad"
+        ],
+        "dependencies": {
+          "mcdreforged": "^2.14.0",
+          "kpi": "~1.5.0",
+          "loginproxy": "~0.7.3"
+        },
+        "requirements": [],
+        "description": {
+          "en_us": "A Minecraft Auto Start/Stop Plugin",
+          "zh_cn": "一个Minecraft自动停起服务器插件"
+        }
+      },
+      "size": 18194,
+      "hash_md5": "2cbbf9f14f8d5b54272f70636fcd462f",
+      "hash_sha256": "17529eb45ad96f308ab57bfb10212376a2a5d9b8838ae9ec0d07b0524c944e13",
+      "ttl": 100
+    },
+    "227327277": {
+      "meta": {
+        "schema_version": 4,
+        "id": "smart_servertime",
+        "name": "SmartServerTime",
+        "version": "1.4.1",
+        "link": "https://github.com/kmcsr/smart_servertime_mcdr",
+        "authors": [
+          "zyxkad"
+        ],
+        "dependencies": {
+          "mcdreforged": "^2.14.0",
+          "kpi": "~1.5.0",
+          "loginproxy": "~0.8.0"
+        },
+        "requirements": [],
+        "description": {
+          "en_us": "A Minecraft Auto Start/Stop Plugin",
+          "zh_cn": "一个Minecraft自动停起服务器插件"
+        }
+      },
+      "size": 18188,
+      "hash_md5": "2953ddfc256ffd27b0cb2ce844a626ee",
+      "hash_sha256": "277bdf10e9c6077bffc41f8eaa90e6ef883c19ec82357e25acb7ad123364c7c1",
+      "ttl": 100
+    },
+    "248426611": {
+      "meta": {
+        "schema_version": 4,
+        "id": "smart_servertime",
+        "name": "SmartServerTime",
+        "version": "1.5.0",
+        "link": "https://github.com/kmcsr/smart_servertime_mcdr",
+        "authors": [
+          "zyxkad"
+        ],
+        "dependencies": {
+          "mcdreforged": "^2.14.0",
+          "kpi": "~1.5.0",
+          "loginproxy": "~0.9.0"
+        },
+        "requirements": [],
+        "description": {
+          "en_us": "A Minecraft Auto Start/Stop Plugin",
+          "zh_cn": "一个Minecraft自动停起服务器插件"
+        }
+      },
+      "size": 18188,
+      "hash_md5": "65fe2269ca47601d343a65a5a889c7e0",
+      "hash_sha256": "7564eca78d8af95dcdad37cb626e3e4d1ce09fb124ed54f77c452c06caa94140",
+      "ttl": 100
+    }
+  },
+  "repos_info": {
+    "etag": "\"a7edeed326292df821f031bb3e7e2b3cb7bc3265e32d17d1b47f62e3e7c8b436\"",
+    "data": "H4sIAHPM0GoC/+2YX2/bNhDAv4rh18WR4zhOY6DouhXLHtomKDIM8DAIlERLrCmSIyl7ieDvvjtSf721iWu9DOhLYlG8H0/k3fHuyjFLxsvR/GY6v351M52ejcZCJjR0o+NP4SZ9d/frwy75+HaMr0hOcdzkRNvQUL2l2rKchnmcaJywLjgP61mbPDY6+OJcpdmWWJy5JtxQGJE7QTU8l2MuUyYaBs52Ct1cXs/ni8Wsr+Wd0/Kn1ar4JcWpBLBEh4Xm+DazVpllEPhRc54ymxVRAQrFUlgq7Hks86AIavab7es5UlJdcfwiOHRIVKyieQQgTdAonNmcH+rQmd3MW0vO5Q5Ewxfjg0amBTCRHg0AmTKQNqOwWfBy7z6bGXuMKm5+6f7BTjmEgV3TNDkCUkmAMmgB+zLQVEnPKiITa6Ysk+IYtXpyCJI6JYI9kWNBIOfkUaNj5Nx8FKRbsLFjJL1AGTj/iB/3fvWYsi3s6dG0A0mE2Ufl/POusyXOvEEs3DK6C+sZqog4i905MEtDkuTOK52/7l9o418OAAltjggBb0cffn73aaR4Ab4/AmVGa6lHpLByhPZhwUqkGnmOt3u96QSPr2+JO47nFELic3v7LChwFMRt6OPpNISU+Lf2rhhcl0RSEyv16fgerew9utUsJfnpqziKC4pSDrDDjuIuBWMK+jKfeJ7qYKZxP1HkURUTB1qg9UBiDEsFpaczG1IZNCE80kTE2QDwGlRWv7xFkHQAgyA+qkZcRqfTYHLgSGVgMlJdYzYcRFNkI6iP1nQ9DBpBLdrqIWzCqaydTdRgCKAW7ON0dg0KyhrNiUgLkg7Abkh1EpGSJ6oH0blC+fgprGZRMVD4bGGddCUaRO2WdZgJDcVW9dUPUjmzQ+yH4/SdZSg42vW/FsCBQaJzDepFfn/BVK+GumH+c6WqGBnGJBEUlD8oYrN6kxTRdIg9Qk5QRgQSwPPz8zKjxKclOdVDxACPcXekjjNIXE8mljUI8rKcWFdcrJ3KCVQbXJLkdK0bUmMzQ6UjPRtRUF2fDnaUHjdnnEJyLYY4vwbVW0FIy9YsflH19fwiPVr5xjAR0zPC+RkYp2UxA7uH0ra6nSLKh7iaEAOfRHJaFWSckiEu1BpUBlV+n1DF5eMwMa3DcmFAU2KhFCQWqbPpbDaZXk2mNw+zy+V8sbxarFwZqJL+rMXkYjq5uHqYXi/ns+VstvK2aLLuJODMJ7PZw8VseblYXk5XdfSvvgF+vrg4xI90V57JOuI/tsLLFwjHHKzw24rTZv2t+PbqNpM5VZDN1M0jw57w96vrfnITy0LgHl5gU2tHLOTbh6N1XoSk+0eb+Ss7Iyb0MQLGrS5oNaa0/ExjezDaRqi2YsbxHduwA3mXgfVnJczEBVQa2Etp3/hyuVHVBRKtZd15ExBn2jiedAQBRyLeG5KKiupzGiI2IzmLqTDUNQWhCHamoPjk8nza7UfefvxtdEsF1YSP7l3PYvTeC4621VSjkr+rVt7t/fsa8HUHqxY3QXfJtu/44V28eLjln1e/Xz2tHjavx9gSIdhYw7tmAyGo3VlmQktzxfsNzx2NquwoxDJOrtdQWfxVMN3bG3cq2FjFdxBdO0fbHQ6de2N2qCRo7vYKtHF1hVQsRrE/xmieE99jcaEfHilom8KK7gAFjTVZe/N3Rj1xOa7k3HddnL3XY+M/YWTLDIsYZ/ax3zLyfRBvGJ3jrQ62NvXayBO6JgW3oa80kZQTY/2aiuqcNeZXjnt9KNSaMGFJbwjDU+cRknTvQO17zqtt3Ls2R65CHzGs3FBROy1YvZU5+pRC93bal/uDduL3jvX3jvX3jvX/o2MtqN1BXOrdWt2ivRnf/wOkgKpJGhsAAA=="
+  }
+}

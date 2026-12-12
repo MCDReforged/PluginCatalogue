@@ -1,0 +1,44 @@
+{
+  "schema_version": 8,
+  "id": "crash_push",
+  "latest_version": "0.1.1",
+  "latest_version_index": 0,
+  "releases": [
+    {
+      "url": "https://github.com/haidanQAQ/mcdr-crash-push/releases/tag/v0.1.1",
+      "name": "crash_push v0.1.1",
+      "tag_name": "v0.1.1",
+      "created_at": "2026-11-24T10:01:09Z",
+      "description": "First release, packaged as a `.mcdr`.\n\n- Bark (incl. self-hosted), ServerChan (Turbo / ³) and a templated generic webhook — three channels, open any of them at once\n- Crash detection via the crash-report log line plus a non-zero exit code; your own `stop` / `restart` is recognised as intentional, so no false alarms\n- Payload carries the crash-report absolute path, the return code (translated to a signal name when the server was killed) and the log tail\n- Recovery notice after a downtime, and per-type rate limiting so a crash loop cannot flood you\n- `!!crashpush test` / `!!crashpush reload` — admin or higher only, with a 30 s cooldown on `test`\n\nInstall: drop `crash_push-v0.1.1.mcdr` into `plugins/`, then `!!MCDR reload plugin`.\n\nRequires MCDR 2.x (verified on 2.16.3), no pip packages.\n",
+      "prerelease": false,
+      "asset": {
+        "id": 786626497,
+        "name": "crash_push-v0.1.1.mcdr",
+        "size": 6128,
+        "download_count": 7,
+        "created_at": "2026-11-24T10:01:34Z",
+        "browser_download_url": "https://github.com/haidanQAQ/mcdr-crash-push/releases/download/v0.1.1/crash_push-v0.1.1.mcdr",
+        "hash_md5": "b97b0e50e1ce309e937fbe4eba087fc2",
+        "hash_sha256": "823db1263fe66c14d8f854406f8cca111654a408742c758745fc49645213d327"
+      },
+      "meta": {
+        "schema_version": 4,
+        "id": "crash_push",
+        "name": "Crash Push",
+        "version": "0.1.1",
+        "link": "https://github.com/haidanQAQ/mcdr-crash-push",
+        "authors": [
+          "crash_push contributors"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.0.0"
+        },
+        "requirements": [],
+        "description": {
+          "en_us": "Push a Bark / ServerChan / webhook notification when the Minecraft server crashes",
+          "zh_cn": "服务端崩溃时通过 Bark / Server酱 / Webhook 推送通知"
+        }
+      }
+    }
+  ]
+}
