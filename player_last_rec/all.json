@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "schema_version": 4,
+    "id": "player_last_rec",
+    "name": "PlayerLastRec",
+    "version": "1.0.1",
+    "link": "https://github.com/wellcy666/PlayerLastRec",
+    "authors": [
+      "chuan_yi_awa"
+    ],
+    "dependencies": {},
+    "requirements": [
+      "mcdreforged>=2.6.0"
+    ],
+    "description": {
+      "en_us": "Record player lastime left the server",
+      "zh_cn": "记录与查询玩家最近游玩时间,方便检查服务器玩家活跃度 (列表显示颜色优化版)"
+    }
+  },
+  "plugin": {
+    "schema_version": 1,
+    "id": "player_last_rec",
+    "authors": [
+      "chuan_yi_awa"
+    ],
+    "repository": "https://github.com/wellcy666/PlayerLastRec",
+    "branch": "main",
+    "related_path": "src",
+    "labels": [
+      "tool",
+      "information"
+    ],
+    "introduction": {
+      "en_us": "# PlayerLastRec\n\nMCDReforged 玩家活跃度插件：记录每位玩家最近一次下线时间与累计在线时长，一条 `!!plr` 看清服务器里谁还活着、谁在潜水。\n\n## 特性\n\n- 在线玩家绿色置顶，实时显示本次在线与累计时长\n- 离线玩家灰色，按最后游玩时间由近到远排列\n- 鼠标悬停玩家名：本次上线、最后下线（精确到分钟）、本次在线、累计在线\n- 默认只显示白名单玩家，机器人昵称可用正则忽略\n- 从旧版 PlayerLastPlay 1.3.x 升级时自动迁移配置与游玩数据\n- 无硬性依赖，不装 online_player_api 也能用\n\n## 安装\n\n1. 从 [Releases](https://github.com/wellcy666/PlayerLastRec/releases) 下载 `PlayerLastRec-x.y.z.mcdr`\n2. 放入 MCDR 的 `plugins/` 目录\n3. 重启 MCDR\n\n要求 MCDR >= 2.6.0，无需额外 Python 依赖。\n\n## 命令\n\n| 命令                     | 说明        | 权限      |\n| ---------------------- | --------- | ------- |\n| `!!plr` / `!!plr help` | 显示帮助      | 所有人     |\n| `!!plr list [页码]`      | 玩家列表，在线置顶 | 所有人     |\n| `!!plr get <玩家>`       | 查询指定玩家    | 所有人     |\n| `!!plr clean <玩家>`     | 清除某玩家的记录  | OP（3 级） |\n| `!!plr reset <玩家>`     | 清零累计在线时长  | OP（3 级） |\n\n`!!plr list` 输出：\n\n```\n------ 玩家列表 ------\n|-> Steve     | 在线 1h 23m | 累计 13h 53m\n|-> Alex      | 最后 昨天 | 累计 5h 20m\n|-> Herobrine | 最后 23 天前 | 累计 1m\n<<<第1页/共1页>>>\n```\n\n把鼠标悬停在玩家名上，可查看本次上线时间、最后下线时间、本次在线时长与累计在线时长。\n\n## 配置\n\n首次加载生成 `config/player_last_rec/config.json`：\n\n```json\n{\n    \"active\": 7,\n    \"normal\": 14,\n    \"inactive\": 21,\n    \"reverse\": true,\n    \"pageSize\": 10,\n    \"ignorePlayerRegexes\": [\n        \"^bot_.*$\",\n        \"^Bot_.*$\"\n    ],\n    \"only_whitelist_player\": true,\n    \"whitelist_only_migrated\": true\n}\n```\n\n| 键                         | 说明                      |\n| ------------------------- | ----------------------- |\n| `active`                  | 多少天没上线算\"还活跃\"            |\n| `normal`                  | 多少天没上线算\"一般活跃\"           |\n| `inactive`                | 超过多少天算\"潜水\"              |\n| `reverse`                 | 列表是否由近到远排序              |\n| `pageSize`                | 列表每页条数                  |\n| `ignorePlayerRegexes`     | 忽略的玩家名正则，常用于过滤机器人       |\n| `only_whitelist_player`   | `true` 时列表只显示白名单玩家，默认开启 |\n| `whitelist_only_migrated` | 配置迁移标记，勿手动修改            |\n\n游玩数据保存在 `config/player_last_rec/data.json`，记录每位玩家的最后下线时间、本次上线时间与累计在线时长。\n\n## 从 PlayerLastPlay 升级\n\n本插件由 PlayerLastPlay 1.3.x 重铸。首次加载时会自动把旧目录 `config/player_last_play/` 下的 `config.json` 与 `data.json` 复制到 `config/player_last_rec/`，游玩记录不丢；旧数据只精确到日期，玩家下次下线后自动升级为精确到分钟。\n\n## License\n\nGPL-3.0。本插件基于 [PlayerLastPlay](https://github.com/Aimerny/MCDRPlugins/tree/main/src/player_last_play)（GPL-3.0）修改，沿用同一许可证。\n",
+      "zh_cn": "# PlayerLastRec\n\nMCDReforged 玩家活跃度插件：记录每位玩家最近一次下线时间与累计在线时长，一条 `!!plr` 看清服务器里谁还活着、谁在潜水。\n\n## 特性\n\n- 在线玩家绿色置顶，实时显示本次在线与累计时长\n- 离线玩家灰色，按最后游玩时间由近到远排列\n- 鼠标悬停玩家名：本次上线、最后下线（精确到分钟）、本次在线、累计在线\n- 默认只显示白名单玩家，机器人昵称可用正则忽略\n- 从旧版 PlayerLastPlay 1.3.x 升级时自动迁移配置与游玩数据\n- 无硬性依赖，不装 online_player_api 也能用\n\n## 安装\n\n1. 从 [Releases](https://github.com/wellcy666/PlayerLastRec/releases) 下载 `PlayerLastRec-x.y.z.mcdr`\n2. 放入 MCDR 的 `plugins/` 目录\n3. 重启 MCDR\n\n要求 MCDR >= 2.6.0，无需额外 Python 依赖。\n\n## 命令\n\n| 命令                     | 说明        | 权限      |\n| ---------------------- | --------- | ------- |\n| `!!plr` / `!!plr help` | 显示帮助      | 所有人     |\n| `!!plr list [页码]`      | 玩家列表，在线置顶 | 所有人     |\n| `!!plr get <玩家>`       | 查询指定玩家    | 所有人     |\n| `!!plr clean <玩家>`     | 清除某玩家的记录  | OP（3 级） |\n| `!!plr reset <玩家>`     | 清零累计在线时长  | OP（3 级） |\n\n`!!plr list` 输出：\n\n```\n------ 玩家列表 ------\n|-> Steve     | 在线 1h 23m | 累计 13h 53m\n|-> Alex      | 最后 昨天 | 累计 5h 20m\n|-> Herobrine | 最后 23 天前 | 累计 1m\n<<<第1页/共1页>>>\n```\n\n把鼠标悬停在玩家名上，可查看本次上线时间、最后下线时间、本次在线时长与累计在线时长。\n\n## 配置\n\n首次加载生成 `config/player_last_rec/config.json`：\n\n```json\n{\n    \"active\": 7,\n    \"normal\": 14,\n    \"inactive\": 21,\n    \"reverse\": true,\n    \"pageSize\": 10,\n    \"ignorePlayerRegexes\": [\n        \"^bot_.*$\",\n        \"^Bot_.*$\"\n    ],\n    \"only_whitelist_player\": true,\n    \"whitelist_only_migrated\": true\n}\n```\n\n| 键                         | 说明                      |\n| ------------------------- | ----------------------- |\n| `active`                  | 多少天没上线算\"还活跃\"            |\n| `normal`                  | 多少天没上线算\"一般活跃\"           |\n| `inactive`                | 超过多少天算\"潜水\"              |\n| `reverse`                 | 列表是否由近到远排序              |\n| `pageSize`                | 列表每页条数                  |\n| `ignorePlayerRegexes`     | 忽略的玩家名正则，常用于过滤机器人       |\n| `only_whitelist_player`   | `true` 时列表只显示白名单玩家，默认开启 |\n| `whitelist_only_migrated` | 配置迁移标记，勿手动修改            |\n\n游玩数据保存在 `config/player_last_rec/data.json`，记录每位玩家的最后下线时间、本次上线时间与累计在线时长。\n\n## 从 PlayerLastPlay 升级\n\n本插件由 PlayerLastPlay 1.3.x 重铸。首次加载时会自动把旧目录 `config/player_last_play/` 下的 `config.json` 与 `data.json` 复制到 `config/player_last_rec/`，游玩记录不丢；旧数据只精确到日期，玩家下次下线后自动升级为精确到分钟。\n\n## License\n\nGPL-3.0。本插件基于 [PlayerLastPlay](https://github.com/Aimerny/MCDRPlugins/tree/main/src/player_last_play)（GPL-3.0）修改，沿用同一许可证。\n"
+    },
+    "introduction_urls": {
+      "zh_cn": "https://raw.githubusercontent.com/wellcy666/PlayerLastRec/main/src/README.md",
+      "en_us": "https://raw.githubusercontent.com/wellcy666/PlayerLastRec/main/src/README.md"
+    }
+  },
+  "release": {
+    "schema_version": 8,
+    "id": "player_last_rec",
+    "latest_version": "1.0.1",
+    "latest_version_index": 0,
+    "releases": [
+      {
+        "url": "https://github.com/wellcy666/PlayerLastRec/releases/tag/1.0.1",
+        "name": "PlayerLastRec 1.0.1",
+        "tag_name": "1.0.1",
+        "created_at": "2026-12-15T13:39:35Z",
+        "description": "在线置顶、悬停详情、白名单过滤、兼容旧版 PlayerLastPlay 数据",
+        "prerelease": false,
+        "asset": {
+          "id": 885191877,
+          "name": "PlayerLastRec-v1.0.1.mcdr",
+          "size": 9547,
+          "download_count": 9,
+          "created_at": "2026-12-15T13:12:13Z",
+          "browser_download_url": "https://github.com/wellcy666/PlayerLastRec/releases/download/1.0.1/PlayerLastRec-v1.0.1.mcdr",
+          "hash_md5": "fad37d5509f4102d9d69fd7d97a8ef47",
+          "hash_sha256": "912637beb13f31a0246706d836c1ca91094cc94c493ba713dbacc54fc45d8d42"
+        },
+        "meta": {
+          "schema_version": 4,
+          "id": "player_last_rec",
+          "name": "PlayerLastRec",
+          "version": "1.0.1",
+          "link": "https://github.com/wellcy666/PlayerLastRec",
+          "authors": [
+            "chuan_yi_awa"
+          ],
+          "dependencies": {},
+          "requirements": [
+            "mcdreforged>=2.6.0"
+          ],
+          "description": {
+            "en_us": "Record player lastime left the server",
+            "zh_cn": "记录与查询玩家最近游玩时间,方便检查服务器玩家活跃度 (列表显示颜色优化版)"
+          }
+        }
+      }
+    ]
+  },
+  "repository": {
+    "url": "https://github.com/wellcy666/PlayerLastRec",
+    "name": "PlayerLastRec",
+    "full_name": "wellcy666/PlayerLastRec",
+    "html_url": "https://github.com/wellcy666/PlayerLastRec",
+    "description": "MCDReforged plugin: track player last play time and total play duration",
+    "archived": false,
+    "stargazers_count": 0,
+    "watchers_count": 0,
+    "forks_count": 0,
+    "readme": "# PlayerLastRec\n\nMCDReforged 玩家活跃度插件：记录每位玩家最近一次下线时间与累计在线时长，一条 `!!plr` 看清服务器里谁还活着、谁在潜水。\n\n## 特性\n\n- 在线玩家绿色置顶，实时显示本次在线与累计时长\n- 离线玩家灰色，按最后游玩时间由近到远排列\n- 鼠标悬停玩家名：本次上线、最后下线（精确到分钟）、本次在线、累计在线\n- 默认只显示白名单玩家，机器人昵称可用正则忽略\n- 从旧版 PlayerLastPlay 1.3.x 升级时自动迁移配置与游玩数据\n- 无硬性依赖，不装 online_player_api 也能用\n\n## 安装\n\n1. 从 [Releases](https://github.com/wellcy666/PlayerLastRec/releases) 下载 `PlayerLastRec-x.y.z.mcdr`\n2. 放入 MCDR 的 `plugins/` 目录\n3. 重启 MCDR\n\n要求 MCDR >= 2.6.0，无需额外 Python 依赖。\n\n## 命令\n\n| 命令                     | 说明        | 权限      |\n| ---------------------- | --------- | ------- |\n| `!!plr` / `!!plr help` | 显示帮助      | 所有人     |\n| `!!plr list [页码]`      | 玩家列表，在线置顶 | 所有人     |\n| `!!plr get <玩家>`       | 查询指定玩家    | 所有人     |\n| `!!plr clean <玩家>`     | 清除某玩家的记录  | OP（3 级） |\n| `!!plr reset <玩家>`     | 清零累计在线时长  | OP（3 级） |\n\n`!!plr list` 输出：\n\n```\n------ 玩家列表 ------\n|-> Steve     | 在线 1h 23m | 累计 13h 53m\n|-> Alex      | 最后 昨天 | 累计 5h 20m\n|-> Herobrine | 最后 23 天前 | 累计 1m\n<<<第1页/共1页>>>\n```\n\n把鼠标悬停在玩家名上，可查看本次上线时间、最后下线时间、本次在线时长与累计在线时长。\n\n## 配置\n\n首次加载生成 `config/player_last_rec/config.json`：\n\n```json\n{\n    \"active\": 7,\n    \"normal\": 14,\n    \"inactive\": 21,\n    \"reverse\": true,\n    \"pageSize\": 10,\n    \"ignorePlayerRegexes\": [\n        \"^bot_.*$\",\n        \"^Bot_.*$\"\n    ],\n    \"only_whitelist_player\": true,\n    \"whitelist_only_migrated\": true\n}\n```\n\n| 键                         | 说明                      |\n| ------------------------- | ----------------------- |\n| `active`                  | 多少天没上线算\"还活跃\"            |\n| `normal`                  | 多少天没上线算\"一般活跃\"           |\n| `inactive`                | 超过多少天算\"潜水\"              |\n| `reverse`                 | 列表是否由近到远排序              |\n| `pageSize`                | 列表每页条数                  |\n| `ignorePlayerRegexes`     | 忽略的玩家名正则，常用于过滤机器人       |\n| `only_whitelist_player`   | `true` 时列表只显示白名单玩家，默认开启 |\n| `whitelist_only_migrated` | 配置迁移标记，勿手动修改            |\n\n游玩数据保存在 `config/player_last_rec/data.json`，记录每位玩家的最后下线时间、本次上线时间与累计在线时长。\n\n## 从 PlayerLastPlay 升级\n\n本插件由 PlayerLastPlay 1.3.x 重铸。首次加载时会自动把旧目录 `config/player_last_play/` 下的 `config.json` 与 `data.json` 复制到 `config/player_last_rec/`，游玩记录不丢；旧数据只精确到日期，玩家下次下线后自动升级为精确到分钟。\n\n## License\n\nGPL-3.0。本插件基于 [PlayerLastPlay](https://github.com/Aimerny/MCDRPlugins/tree/main/src/player_last_play)（GPL-3.0）修改，沿用同一许可证。\n",
+    "readme_url": "https://raw.githubusercontent.com/wellcy666/PlayerLastRec/main/src/README.md",
+    "license": {
+      "key": "gpl-3.0",
+      "name": "GNU General Public License v3.0",
+      "spdx_id": "GPL-3.0",
+      "url": "https://api.github.com/licenses/gpl-3.0"
+    }
+  },
+  "update_report": {
+    "failures": [],
+    "warnings": []
+  }
+}
