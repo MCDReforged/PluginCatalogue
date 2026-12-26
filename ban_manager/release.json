@@ -1,0 +1,44 @@
+{
+  "schema_version": 8,
+  "id": "ban_manager",
+  "latest_version": "1.0.0",
+  "latest_version_index": 0,
+  "releases": [
+    {
+      "url": "https://github.com/wellcy666/BanManager/releases/tag/v1.0.0",
+      "name": "BanManager 1.0.0",
+      "tag_name": "v1.0.0",
+      "created_at": "2026-12-05T13:38:33Z",
+      "description": "## BanManager 1.0.0\n\nMCDReforged 玩家封禁管理插件：限时封禁、到期自动解封、封禁列表悬停详情。\n\n### 功能\n\n- `!!ban add <玩家> <原因> [-时长]`，省略时长即永久\n- 到期自动解封，服务端重启后自动补偿\n- 写入服务端黑名单，玩家连接被拒，**不会加载区块**\n- 封禁页显示原因与解封时间\n- 列表三列对齐，悬停看详情，OP 可点 `[解封]`\n\n### 安装\n\n下载 `BanManager-v1.0.0.mcdr`，放入 MCDR 的 `plugins/` 目录，重启 MCDR。\n\n要求 MCDR >= 2.6.0，无额外 Python 依赖。",
+      "prerelease": false,
+      "asset": {
+        "id": 836761007,
+        "name": "BanManager-v1.0.0.mcdr",
+        "size": 14229,
+        "download_count": 8,
+        "created_at": "2026-12-05T13:17:02Z",
+        "browser_download_url": "https://github.com/wellcy666/BanManager/releases/download/v1.0.0/BanManager-v1.0.0.mcdr",
+        "hash_md5": "655af1acf2070f21a81f749c6e0e3542",
+        "hash_sha256": "428cfa93386445f8ea6645417815c68fc0b42dccdbe7fae6028add5222369cee"
+      },
+      "meta": {
+        "schema_version": 4,
+        "id": "ban_manager",
+        "name": "BanManager",
+        "version": "1.0.0",
+        "link": "https://github.com/wellcy666/BanManager",
+        "authors": [
+          "chuan_yi_awa"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.6.0"
+        },
+        "requirements": [],
+        "description": {
+          "en_us": "Player ban manager with timed bans, auto unban and ban list with hover details.",
+          "zh_cn": "玩家封禁管理：支持限时封禁、到期自动解封、封禁列表悬停查看详情。"
+        }
+      }
+    }
+  ]
+}

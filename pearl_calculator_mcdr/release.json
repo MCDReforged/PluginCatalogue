@@ -1,0 +1,116 @@
+{
+  "schema_version": 8,
+  "id": "pearl_calculator_mcdr",
+  "latest_version": "1.3.3",
+  "latest_version_index": 0,
+  "releases": [
+    {
+      "url": "https://github.com/DiTangCN/PearlCalculator_MCDR/releases/tag/v1.3.3",
+      "name": "v1.3.3 — PearlCalculator_MCDR 1.3.3",
+      "tag_name": "v1.3.3",
+      "created_at": "2026-12-26T14:00:36Z",
+      "description": "# PearlCalculator_MCDR v1.3.3\n\n在 Minecraft 游戏内解算珍珠炮（FTL 珍珠炮）的 TNT 与 ROM 配置；基于 [addre98/PearlCalculatorRS](https://github.com/addre98/PearlCalculatorRS)（MIT）移植的纯 Python MCDR 插件。\n\n本版是 v1.2.0 之后的正式版本，新增**弱加载蓄力炮**的解算与实物 ROM 输出，并把手动 ROM 的方向输入统一为英文全称。\n\n## 主要变化\n\n- **弱加载蓄力炮（Mode=Accumulation）**：`!!pc calc` 支持这类炮的弹道解算，默认不再用 `MaxTNT` 截断候选；竖组限制保留。弹道沿用上游闭式自由飞行模型，不模拟逐 tick 的弱加载物理。\n- **按实物柱序输出弱加载 ROM**：在炮定义中显式填写 `weak_rom`（每柱标准/方向/倍率角色、上下层红蓝、各色权重、倍率因子及四方向红蓝各位），`pick` / `rom` 会给出倍率位与标准位的两阶段拆分、方向位、逐段上层/下层位串及可复制整串。\n- **不猜标定**：插件代码不内置任何具体炮的实物标定；未写 `weak_rom` 的弱加载炮仍可计算弹道，但会提示仅计算，不生成实物 ROM。\n- **360FTL-ELEVATE 示例**：可复制的炮定义在 [examples/360FTL-ELEVATE.cannon.json](https://github.com/DiTangCN/PearlCalculator_MCDR/blob/main/examples/360FTL-ELEVATE.cannon.json)，与其配套的原始配置 [examples/360FTL-ELEVATE.json](https://github.com/DiTangCN/PearlCalculator_MCDR/blob/main/examples/360FTL-ELEVATE.json) 放在同一目录。按实物蓝图告示牌标定为上层红/下层蓝、23 柱 46 位，倍率因子 1360；原炮作者 Sea_Of_StarS丶，参考视频也已写入示例 `note`。\n- **欢迎帮助页**：`!!pc` / `!!pc help` 直接在同一行显示每条指令及说明，共 9 显示行。\n- **方向输入（重要）**：手动 `!!pc rom <炮> <红> <蓝> <方向>` 的方向必填，只接受 `North` / `South` / `East` / `West`（不区分大小写）；中文方向、缩写及其他写法会被拒绝。省略方向会明确报错，不会再自动补 `East` 的方向位。`calc` / `pick` 自动解算方向，不需要手填。\n- 文档更新：README 按强加载炮（强炮）、弱加载炮（弱炮）、三维矢量炮说明支持范围，玩家用法前置，并提供与早期离线 RS WASM 构建的有限实算对照；完整 `weak_rom` 格式与排错见 README 和技术手册。\n\n## 验证\n\n- 本地回归 **289 项通过、0 失败**，另用真实 MCDREforged 2.15.7 验证英文方向及缺省方向能进入对应处理分支。\n- 1.3.3 安装包已由用户在服务端加载并实测，反馈没有出错；该反馈覆盖实际测试的用法，不表示所有炮配置、全部输入或每门炮的电路都已完成逐项验收。\n\n## 安装\n\n1. 服务器需要 MCDReforged（`mcdreforged>=2.0.0`），无需 Node、WASM 或额外 Python 库。\n2. 从本 Release 下载唯一附件 `pearl_calculator_mcdr-1.3.3.mcdr`，放进 MCDR 的 `plugins/` 目录（替换旧版，只保留一个包），重启 MCDR 或执行 `!!MCDR reload plugin`。\n3. 按 [README](https://github.com/DiTangCN/PearlCalculator_MCDR/blob/main/README.md) 放好 `cannons/` 里的炮配置，在游戏内用 `!!pc help` 查看指令。\n\n## 范围与限制\n\n- 支持标准强加载炮（`Mode=Standard`），以及带显式 `weak_rom` 的弱加载炮；**三维矢量炮暂不支持**。\n- 弱加载实物标定来自蓝图告示牌/逐柱核对，不同炮可能不同，需要按实际炮填写；不能把 RS 的 `DirectionMasks` 或计算模板当作实物接线。\n- 离线 RS 对照仅覆盖有限弹道样本与 360 的倍率/标准编码，不是游戏内逐 tick 模拟，也不是所有坐标与炮型的逐位真值。\n- 每个附件包的 SHA-256：`bd5524f3b86ee43e8a60747f13a2aaf14e72f5f707bb65fad096171302e5b596`。\n\n---\n\n完整更新记录与已知问题的更正见 [CHANGELOG.md](https://github.com/DiTangCN/PearlCalculator_MCDR/blob/main/CHANGELOG.md)，实现细节见 [技术手册](https://github.com/DiTangCN/PearlCalculator_MCDR/blob/main/docs/TECHNICAL_MANUAL.md)。\n",
+      "prerelease": false,
+      "asset": {
+        "id": 946757965,
+        "name": "pearl_calculator_mcdr-1.3.3.mcdr",
+        "size": 32140,
+        "download_count": 8,
+        "created_at": "2026-12-26T14:01:21Z",
+        "browser_download_url": "https://github.com/DiTangCN/PearlCalculator_MCDR/releases/download/v1.3.3/pearl_calculator_mcdr-1.3.3.mcdr",
+        "hash_md5": "3eda9b446eabc737eb141e9444d16a3a",
+        "hash_sha256": "bd5524f3b86ee43e8a60747f13a2aaf14e72f5f707bb65fad096171302e5b596"
+      },
+      "meta": {
+        "schema_version": 4,
+        "id": "pearl_calculator_mcdr",
+        "name": "PearlCalculator_MCDR",
+        "version": "1.3.3",
+        "link": null,
+        "authors": [
+          "DiTang_CN"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.0.0"
+        },
+        "requirements": [],
+        "description": {
+          "en_us": "In-game pearl cannon solver: compute trajectories from a cannon's config, list feasible TNT setups, and output the ROM bit string for the cannon you picked",
+          "zh_cn": "游戏内珍珠炮解算：按炮的配置算弹道，给出多套红/蓝 TNT 方案，选中后输出该炮的 ROM 摆法位串"
+        }
+      }
+    },
+    {
+      "url": "https://github.com/DiTangCN/PearlCalculator_MCDR/releases/tag/v1.2.0",
+      "name": "v1.2.0 — PearlCalculator_MCDR 1.2.0",
+      "tag_name": "v1.2.0",
+      "created_at": "2026-12-26T08:59:13Z",
+      "description": "## 1.2.0 — 2026-12-26\n\n- 支持把带内嵌有序对称 ROM 的 PearlCalculatorRS 纯计算器配置（导出配置 / 分享码）直接放进 `cannons/`：\n  配置内含 `SideMode`、`RedValues`、`DirectionMasks`（及可选的 `IsRedArrowCenter`）时，自动推导红蓝两组挡位顺序、\n  打角器映射和位数并作为一门炮加载，炮名取文件名（去扩展名）；不用再额外写炮定义\n- 炮定义省略 `rom` 时也回退到配置的内嵌 Bit 模板；显式 `rom` 永远优先，原有 Magnolia 示例行为不变\n- 推导规则按上游导出格式：`IsRedArrowCenter=false` → `blue, angle, red`，蓝组为 `RedValues` 逆序、红组为原顺序；\n  `true` → `red, angle, blue`，红组为逆序、蓝组为原顺序；`DirectionMasks` 原样作为打角器两位映射；\n  总位数 = 两侧槽位数 × 2 + 2（`test.json` 为 13 + 2 + 13 = 28 位）\n- 模板不完整或不合法时给出明确错误，不猜测；被炮定义引用的纯配置不再重复加载；\n  没有模板的纯计算器配置不再静默跳过，而是提示需要补 `rom` 或使用带模板的配置\n- `!!pc info` 对自动推导的炮额外显示 `ROM 来源  计算器配置内嵌 Bit 模板（自动推导）`\n- 测试新增第 [11] 组：用 `tests/fixtures/test.json` 原始配置验证直接加载、28 位 ROM、info/rom、解算与 pick 端到端，\n  以及包装省略 `rom` 回退、显式 `rom` 优先、swap=true、模板字段错误和无模板提示\n- 文档更新：README 补充直接加载方式、模板推导规则与排错；技术手册同步配置系统、模型与测试清单\n\n---\n\n安装：把附件 `pearl_calculator_mcdr-1.2.0.mcdr` 放进 MCDR 的 `plugins/` 目录（替换旧版），然后执行 `!!MCDR reload plugin`（或重启 MCDR）。\n",
+      "prerelease": false,
+      "asset": {
+        "id": 945452856,
+        "name": "pearl_calculator_mcdr-1.2.0.mcdr",
+        "size": 24303,
+        "download_count": 13,
+        "created_at": "2026-12-26T08:59:29Z",
+        "browser_download_url": "https://github.com/DiTangCN/PearlCalculator_MCDR/releases/download/v1.2.0/pearl_calculator_mcdr-1.2.0.mcdr",
+        "hash_md5": "8c4fbffe74c9d10b80377facca362f45",
+        "hash_sha256": "a283c044de75fc300cd374d49e53f9a4a40fb937e93cefb9129babb61828f05b"
+      },
+      "meta": {
+        "schema_version": 4,
+        "id": "pearl_calculator_mcdr",
+        "name": "PearlCalculator_MCDR",
+        "version": "1.2.0",
+        "link": null,
+        "authors": [
+          "DiTang_CN"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.0.0"
+        },
+        "requirements": [],
+        "description": {
+          "en_us": "In-game pearl cannon solver: compute trajectories from a cannon's config, list feasible TNT setups, and output the ROM bit string for the cannon you picked",
+          "zh_cn": "游戏内珍珠炮解算：按炮的配置算弹道，给出多套红/蓝 TNT 方案，选中后输出该炮的 ROM 摆法位串"
+        }
+      }
+    },
+    {
+      "url": "https://github.com/DiTangCN/PearlCalculator_MCDR/releases/tag/v1.1.1",
+      "name": "v1.1.1 — PearlCalculator_MCDR 1.1.1",
+      "tag_name": "v1.1.1",
+      "created_at": "2026-12-26T08:26:16Z",
+      "description": "## 1.1.1 — 2026-12-26\r\n\r\n- 修复 1.1.0 在 MCDR 2.15.7 上无法加载：`mcdreforged.plugin.json` 的 `name` 必须是字符串，\r\n  不能写成语言字典，否则启动时报 `TypeError: Except type <class 'str'>, but found type <class 'dict'>`\r\n  （2.15.7 的 `metadata.py` 第 107 行只校验 `name`；`description` 仍保留中英双语字典）\r\n- `name` 定为 `PearlCalculator_MCDR`，与项目名一致\r\n- 测试补元数据字段类型校验（`name` 为字符串；`description` 为字符串或「语言 → 字符串」字典）\n\n---\n\n安装：把附件 `pearl_calculator_mcdr-1.1.1.mcdr` 放进 MCDR 的 `plugins/` 目录，然后执行 `!!MCDR reload plugin`（或重启 MCDR）。\n",
+      "prerelease": false,
+      "asset": {
+        "id": 945320120,
+        "name": "pearl_calculator_mcdr-1.1.1.mcdr",
+        "size": 22131,
+        "download_count": 9,
+        "created_at": "2026-12-26T08:26:39Z",
+        "browser_download_url": "https://github.com/DiTangCN/PearlCalculator_MCDR/releases/download/v1.1.1/pearl_calculator_mcdr-1.1.1.mcdr",
+        "hash_md5": "7c64c432208fb3a6ecd2a26607aa2409",
+        "hash_sha256": "5a6162fde423960bbd386d865453d1d376c1342db93c0adb395736f45705a04d"
+      },
+      "meta": {
+        "schema_version": 4,
+        "id": "pearl_calculator_mcdr",
+        "name": "PearlCalculator_MCDR",
+        "version": "1.1.1",
+        "link": null,
+        "authors": [
+          "DiTang_CN"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.0.0"
+        },
+        "requirements": [],
+        "description": {
+          "en_us": "In-game pearl cannon solver: compute trajectories from a cannon's config, list feasible TNT setups, and output the ROM bit string for the cannon you picked",
+          "zh_cn": "游戏内珍珠炮解算：按炮的配置算弹道，给出多套红/蓝 TNT 方案，选中后输出该炮的 ROM 摆法位串"
+        }
+      }
+    }
+  ]
+}

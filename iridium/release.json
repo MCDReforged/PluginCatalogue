@@ -1,0 +1,155 @@
+{
+  "schema_version": 8,
+  "id": "iridium",
+  "latest_version": "26.12.18",
+  "latest_version_index": 0,
+  "releases": [
+    {
+      "url": "https://github.com/HzSKYMirror/Iridium/releases/tag/v26.12.18",
+      "name": "Iridium 26.12.18",
+      "tag_name": "v26.12.18",
+      "created_at": "2026-12-18T12:30:56Z",
+      "description": "## 更新内容 / What's Changed\n\n- 更新插件描述为「铱 - 瑞士军刀：展示手中物品 / 手中物品戴头上 / 获取头颅 / 计算器 / 强大的进服MOTD / 定时提示」\n- 作者字段简化为「云镜之端」\n- 本次为元数据更新，功能与 26.12.16 一致\n\n## 安装 / Install\n\n```text\n!!MCDR plugin install iridium\n# 更新到最新版\n!!MCDR plugin install -U iridium\n```\n\n依赖：`mcdreforged >= 2.6.0`、`online_player_api >= 1.2.0`\n",
+      "prerelease": false,
+      "asset": {
+        "id": 901018710,
+        "name": "Iridium-26.12.18.mcdr",
+        "size": 42520,
+        "download_count": 15,
+        "created_at": "2026-12-18T12:31:16Z",
+        "browser_download_url": "https://github.com/HzSKYMirror/Iridium/releases/download/v26.12.18/Iridium-26.12.18.mcdr",
+        "hash_md5": "c82f076d1507836338a4b7cf717faea7",
+        "hash_sha256": "3f4c5849293f723e567789f6ec1be326304021c37d6b6ca0aa5dd1fda6d5d81c"
+      },
+      "meta": {
+        "schema_version": 4,
+        "id": "iridium",
+        "name": "Iridium",
+        "version": "26.12.18",
+        "link": null,
+        "authors": [
+          "云镜之端"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.6.0",
+          "online_player_api": ">=1.2.0"
+        },
+        "requirements": [],
+        "description": {
+          "zh_cn": "铱 - 瑞士军刀：展示手中物品 / 手中物品戴头上 / 获取头颅 / 计算器 / 强大的进服MOTD / 定时提示",
+          "en_us": "Iridium: Item share / hat / player head / calculator / join MOTD (server switch) / scheduled tips"
+        }
+      }
+    },
+    {
+      "url": "https://github.com/HzSKYMirror/Iridium/releases/tag/v26.12.16",
+      "name": "Iridium 26.12.16",
+      "tag_name": "v26.12.16",
+      "created_at": "2026-12-16T07:52:08Z",
+      "description": "## 更新内容 / What's Changed\n\n- **MOTD 子服跳转**：在 `motd.lines` 中用 `{server:名称}` 插入可点击文字，点击执行 `/server 名称`；子服在 `motd.servers` 配置，默认 `lobby`（大厅服）\n- **配置按功能分块**：每个功能块统一为 `enabled`（开关）/ `permission`（权限等级）/ 专属配置；权限从全局拆到各功能，`enabled: false` 即不注册该功能\n- **配置自动升级**：从旧版本更新后重载，自动把新增配置项补进现有 `iridium.yml`，保留已有值与注释；旧扁平配置自动映射\n- 修复配置二次重载写回失败；清理死代码与文档错误\n\n## 安装 / Install\n\n推荐（会自动安装依赖 OnlinePlayerAPI）：\n\n```text\n!!MCDR plugin install iridium\n```\n\n更新到最新版：\n\n```text\n!!MCDR plugin install -U iridium\n```\n\n也可手动下载 `Iridium-26.12.16.mcdr` 放入 MCDR `plugins/` 目录后 `!!MCDR reload plugin`。\n\n依赖：`mcdreforged >= 2.6.0`、`online_player_api >= 1.2.0`\n",
+      "prerelease": false,
+      "asset": {
+        "id": 889328833,
+        "name": "Iridium-26.12.16.mcdr",
+        "size": 42511,
+        "download_count": 8,
+        "created_at": "2026-12-16T07:52:29Z",
+        "browser_download_url": "https://github.com/HzSKYMirror/Iridium/releases/download/v26.12.16/Iridium-26.12.16.mcdr",
+        "hash_md5": "334082df859805b7fea6024f52f6e4b5",
+        "hash_sha256": "adac5ebc6e293c8180d158bea2f7d0fc24ee488da943c9bfe6a605267a97bc07"
+      },
+      "meta": {
+        "schema_version": 4,
+        "id": "iridium",
+        "name": "Iridium",
+        "version": "26.12.16",
+        "link": null,
+        "authors": [
+          "云镜之端/SKYMirror"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.6.0",
+          "online_player_api": ">=1.2.0"
+        },
+        "requirements": [],
+        "description": {
+          "zh_cn": "物品展示 / 戴头 / 获取头颅 / 游戏内计算器 / 进服 MOTD（子服跳转） / 定时 Tips",
+          "en_us": "Item share / hat / player head / calculator / join MOTD (server switch) / scheduled tips"
+        }
+      }
+    },
+    {
+      "url": "https://github.com/HzSKYMirror/Iridium/releases/tag/v26.12.11",
+      "name": "Iridium 26.12.11",
+      "tag_name": "v26.12.11",
+      "created_at": "2026-12-10T20:46:06Z",
+      "description": "## 更新内容 / What's Changed\n\n- 新增「定时 Tips」：按间隔向全服广播提示，支持本地 `tips.yml` 与云端接口两种来源\n- 云端 Tips 仅在插件加载时请求一次并缓存（默认 40 条），重载才重新拉取；每次重载随机不同\n- 发送前通过 **OnlinePlayerAPI** 检查在线玩家，忽略 `tips_ignore_prefixes`（默认 `bot` 开头），无真实玩家则跳过\n- 新增命令 `!!tips`（查看状态）/ `!!tips now`（立即发送），需权限等级 2\n- 依赖：`mcdreforged >= 2.6.0`、`online_player_api >= 1.2.0`\n\n## 安装 / Install\n\n1. 安装 [OnlinePlayerAPI](https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/master/src/online_player_api) `>= 1.2.0`\n2. 将 `Iridium-26.12.11.mcdr` 放入 MCDR 的 `plugins/` 目录\n3. `!!MCDR reload plugin` 或重启 MCDR\n",
+      "prerelease": false,
+      "asset": {
+        "id": 862260562,
+        "name": "Iridium-26.12.11.mcdr",
+        "size": 38967,
+        "download_count": 7,
+        "created_at": "2026-12-10T20:46:39Z",
+        "browser_download_url": "https://github.com/HzSKYMirror/Iridium/releases/download/v26.12.11/Iridium-26.12.11.mcdr",
+        "hash_md5": "3f849d0c67f1348742170a330630bfb8",
+        "hash_sha256": "4299511afb3ac2a8d3e44124655ce1ca066b3613212d86e19f7417c6b4217242"
+      },
+      "meta": {
+        "schema_version": 4,
+        "id": "iridium",
+        "name": "Iridium",
+        "version": "26.12.11",
+        "link": null,
+        "authors": [
+          "云镜之端/SKYMirror"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.6.0",
+          "online_player_api": ">=1.2.0"
+        },
+        "requirements": [],
+        "description": {
+          "zh_cn": "物品展示 / 戴头 / 获取头颅 / 游戏内计算器 / 进服 MOTD / 定时 Tips",
+          "en_us": "Item share / hat / player head / calculator / join MOTD / scheduled tips"
+        }
+      }
+    },
+    {
+      "url": "https://github.com/HzSKYMirror/Iridium/releases/tag/v26.9.14",
+      "name": "Iridium 26.9.14",
+      "tag_name": "v26.9.14",
+      "created_at": "2026-09-13T17:13:11Z",
+      "description": "配置自动重建；motd_start_day 默认当天；去 MOTD 标题；QQ 群链接；命令提示文案；中英 README 与 CHANGELOG",
+      "prerelease": false,
+      "asset": {
+        "id": 563799210,
+        "name": "Iridium.mcdr",
+        "size": 32604,
+        "download_count": 61,
+        "created_at": "2026-09-14T16:43:11Z",
+        "browser_download_url": "https://github.com/HzSKYMirror/Iridium/releases/download/v26.9.14/Iridium.mcdr",
+        "hash_md5": "e78b465b8ee45c8e5b48f2221f9b3d24",
+        "hash_sha256": "df85fa89c6aa63916baf71402afa404d807e7850e17f382ca4c41f79724304db"
+      },
+      "meta": {
+        "schema_version": 4,
+        "id": "iridium",
+        "name": "Iridium",
+        "version": "26.9.14",
+        "link": null,
+        "authors": [
+          "云镜之端/SKYMirror"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.6.0"
+        },
+        "requirements": [],
+        "description": {
+          "zh_cn": "物品展示 / 戴头 / 获取头颅 / 游戏内计算器 / 进服 MOTD",
+          "en_us": "Item share / hat / player head / calculator / join MOTD"
+        }
+      }
+    }
+  ]
+}

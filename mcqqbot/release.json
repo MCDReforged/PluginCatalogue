@@ -1,0 +1,320 @@
+{
+  "schema_version": 8,
+  "id": "mcqqbot",
+  "latest_version": "0.2.13",
+  "latest_version_index": 0,
+  "releases": [
+    {
+      "url": "https://github.com/iL6hua/McQQBot/releases/tag/v0.2.13",
+      "name": "McQQBot v0.2.13",
+      "tag_name": "v0.2.13",
+      "created_at": "2026-12-20T09:02:24Z",
+      "description": "修复 Minecraft 26.3+（包括 26.4.1）游戏内消息无法转发到 QQ 的问题。\n\n## 原因\n\nMinecraft 26.3+ 会在服务端系统消息日志前增加 `System chat: ` 前缀。Styled Chat 等聊天格式模组会把玩家聊天也通过系统消息输出，日志从 `<玩家> 消息` 变为 `System chat: <玩家> 消息`，MCDR 2.16.3 不再将其识别为玩家聊天，导致插件收不到 `on_user_info`；成就、死亡等通知的正则也因前缀无法匹配。\n\n## 修复\n\n- 为 `vanilla_handler` 注册兼容处理器，让 MCDR 重新识别带 `System chat: ` 前缀的玩家聊天，恢复玩家聊天事件及游戏内 `!!` 命令。\n- 在 `on_info` 增加玩家聊天兜底转发，兼容 `System chat: ` 与未签名聊天的 `[Not Secure] ` 前缀。\n- 恢复成就/挑战/目标、玩家死亡、命名生物死亡通知解析。\n- 转发到 QQ 的服务器输出不再携带 `System chat: ` 前缀。\n- 单元测试共 225 项全部通过，并新增了 MC 26.3+ 日志前缀、Styled Chat 与 MCDR 处理器解析的测试覆盖；CI 的测试、Lint 与打包均通过。\n\n## 更新方法\n\n1. 删除 `plugins/` 中旧的 `McQQBot-*.mcdr`；\n2. 放入 `McQQBot-v0.2.13.mcdr`（下方 Assets 可下载）；\n3. 重启 MCDR，或执行：\n\n```text\n!!MCDR reload plugin mcqqbot\n```\n\n本次修改了 MCDR 处理器注册逻辑，请用上面方式重新加载插件；只执行 `!!mcqq reload` 不会重新加载插件代码。无需修改配置，原 `config.json` 可直接使用。\n\n## 兼容性\n\n- MCDReforged：>= 2.14，已验证 2.16.3\n- Python：3.9+，推荐 3.11/3.12\n- Minecraft：1.21.11 + Fabric 0.20.1；已适配 26.4.1 的 `System chat: ` 日志前缀（含 Styled Chat 2.15.0）\n\n## 校验\n\n```text\nSHA256: 359B39D4084055753084CFF5F9E91DCF497391F4887F53FDE5411246544CD4F4\nSize:   84,562 bytes\n```\n\n## 许可证\n\nGPL-3.0-only。\n",
+      "prerelease": false,
+      "asset": {
+        "id": 909841457,
+        "name": "McQQBot-v0.2.13.mcdr",
+        "size": 84562,
+        "download_count": 5,
+        "created_at": "2026-12-20T09:04:34Z",
+        "browser_download_url": "https://github.com/iL6hua/McQQBot/releases/download/v0.2.13/McQQBot-v0.2.13.mcdr",
+        "hash_md5": "1b768e00696ac68291f0b7213d40a6cf",
+        "hash_sha256": "359b39d4084055753084cff5f9e91dcf497391f4887f53fde5411246544cd4f4"
+      },
+      "meta": {
+        "schema_version": 4,
+        "id": "mcqqbot",
+        "name": "McQQBot",
+        "version": "0.2.13",
+        "link": null,
+        "authors": [
+          "McQQBot contributors"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.14.0"
+        },
+        "requirements": [
+          "requests>=2.25",
+          "websocket-client>=1.3"
+        ],
+        "description": {
+          "zh_cn": "Minecraft 与 QQ 群消息互通，使用 QQ 官方机器人（群聊）接口",
+          "en_us": "Bridge Minecraft chat with QQ groups via the official QQ bot API"
+        }
+      }
+    },
+    {
+      "url": "https://github.com/iL6hua/McQQBot/releases/tag/v0.2.12",
+      "name": "McQQBot v0.2.12",
+      "tag_name": "v0.2.12",
+      "created_at": "2026-12-10T10:21:05Z",
+      "description": "本次更新新增 RCON 执行通道：普通服务器命令优先走 RCON，MCDR 命令继续走 MCDR 命令系统。\r\n\r\n## 本次更新\r\n\r\n- 新增 `commands.server_executor`：\r\n  - `auto`：RCON 可用时走 RCON，否则回退 stdin（默认）；\r\n  - `rcon`：强制 RCON，不可用时直接报错；\r\n  - `stdin`：保持旧行为。\r\n- `#cmd` / `!!mcqq cmd` 自动分流：\r\n  - `!!pb`、`!!MCDR`、`!!mcqq` 等以 `!!` 开头的命令走 MCDR；\r\n  - `time set day`、`list` 等普通服务器命令优先走 RCON。\r\n- RCON 命令直接返回结果，不再依赖 stdout 静默窗口。\r\n- `!!mcqq status` 新增 RCON 状态：\r\n  - `RCON：已连接 | 服务器命令：RCON`\r\n  - `RCON：未连接 | 服务器命令：stdin（已回退）`\r\n\r\n## RCON 配置\r\n\r\n`server.properties`：\r\n\r\n```properties\r\nenable-rcon=true\r\nrcon.port=25575\r\nrcon.password=你的密码\r\n```\r\n\r\nMCDR `config.yml`：\r\n\r\n```yaml\r\nrcon:\r\n  enable: true\r\n  address: 127.0.0.1\r\n  port: 25575\r\n  password: 你的密码\r\n```\r\n\r\n两边密码必须一致，并重启 MCDR 服务端。RCON 只建议绑定本机，不要暴露到公网。\r\n\r\n## 升级\r\n\r\n1. 删除 `plugins/` 中旧的 `McQQBot-*.mcdr`；\r\n2. 放入 `McQQBot-v0.2.12.mcdr`；\r\n3. 重启 MCDR，或执行：\r\n\r\n```text\r\n!!MCDR reload plugin mcqqbot\r\n```\r\n\r\n本次没有新增必填配置，原有 `config.json` 可直接沿用。\r\n\r\n## 兼容性\r\n\r\n- MCDReforged：>= 2.14（开发验证 2.16.3）\r\n- Python：3.9+（推荐 3.11/3.12）\r\n- Minecraft：1.21.11 + Fabric 0.20.1 已实测\r\n\r\n## 校验\r\n\r\n```text\r\nSHA256: 5C38935DB7EDBD166F745338C78E1408AECE4F13525892C38E95EB2F4B2FC1DF\r\nSize:   82,984 bytes\r\n```\r\n\r\n## 许可证\r\n\r\nGPL-3.0-only。",
+      "prerelease": false,
+      "asset": {
+        "id": 859873649,
+        "name": "McQQBot-v0.2.12.mcdr",
+        "size": 82984,
+        "download_count": 4,
+        "created_at": "2026-12-10T10:35:48Z",
+        "browser_download_url": "https://github.com/iL6hua/McQQBot/releases/download/v0.2.12/McQQBot-v0.2.12.mcdr",
+        "hash_md5": "2d86370606c2be5a281ac00a1c07a83f",
+        "hash_sha256": "5c38935db7edbd166f745338c78e1408aece4f13525892c38e95eb2f4b2fc1df"
+      },
+      "meta": {
+        "schema_version": 4,
+        "id": "mcqqbot",
+        "name": "McQQBot",
+        "version": "0.2.12",
+        "link": null,
+        "authors": [
+          "McQQBot contributors"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.14.0"
+        },
+        "requirements": [
+          "requests>=2.25",
+          "websocket-client>=1.3"
+        ],
+        "description": {
+          "zh_cn": "Minecraft 与 QQ 群消息互通，使用 QQ 官方机器人（群聊）接口",
+          "en_us": "Bridge Minecraft chat with QQ groups via the official QQ bot API"
+        }
+      }
+    },
+    {
+      "url": "https://github.com/iL6hua/McQQBot/releases/tag/v0.2.11",
+      "name": "McQQBot v0.2.11",
+      "tag_name": "v0.2.11",
+      "created_at": "2026-11-28T17:37:29Z",
+      "description": "本次更新完善了 `#cmd` 和游戏内命令执行：支持服务器命令与 MCDR 命令混合执行，并统一下发、分组返回结果。\r\n\r\n## 新增\r\n\r\n- 游戏内新增 `!!mcqq cmd <命令1> / <命令2>`：与 QQ `#cmd` 相同，在服务端控制台执行命令，结果回到游戏内。\r\n\r\n## 改进\r\n\r\n- `#cmd` 与 `!!mcqq cmd` 支持混合执行：\r\n  - `!!` 开头（如 `!!pb list`）交给 MCDR 命令系统；\r\n  - 其他内容（如 `time set day`）作为服务器控制台命令。\r\n- `!!mcqq mcdr` 改为和 `!!mcqq cmd` 一样，以 owner 权限执行，结果回到调用者；入口仍需 admin 3。\r\n- 命令结果不再显示 `返回` 前缀：\r\n  - 多条命令的结果之间空一行；\r\n  - 同一条命令的多行输出保持连续换行；\r\n  - QQ 与游戏内格式一致。\r\n- MCDR 命令会同时捕获 `source.reply` 和插件日志（如 PB 的 `[PB]` 输出）。\r\n- MCDR-only 批次不再混入等待期间的服务器日志，并过滤 `tellraw` 产生的 `No player was found` 诊断行。\r\n\r\n## 修复\r\n\r\n- 发送队列对命令结果再次 `normalize`，导致换行被压成空格的问题。\r\n\r\n## 升级\r\n\r\n1. 删除 `plugins/` 中旧的 `McQQBot-*.mcdr`；\r\n2. 放入 `McQQBot-v0.2.11.mcdr`；\r\n3. 重启 MCDR，或执行：\r\n\r\n```text\r\n!!MCDR reload plugin mcqqbot\r\n```\r\n\r\n本次没有新增配置项，原有 `config.json` 可直接沿用。\r\n\r\n## 兼容性\r\n\r\n- MCDReforged：>= 2.14（开发验证 2.16.3）\r\n- Python：3.9+（推荐 3.11/3.12）\r\n- Minecraft：1.21.11 + Fabric 0.20.1 已实测\r\n\r\n## 校验\r\n\r\n```text\r\nSHA256: EB69F7E6B4680CABF115CF8DA955E6BE61F01F029AE00C8A372C4F4F8A4FF5A5\r\nSize:   82,061 bytes\r\n```\r\n\r\n## 许可证\r\n\r\nGPL-3.0-only。",
+      "prerelease": false,
+      "asset": {
+        "id": 805424077,
+        "name": "McQQBot-v0.2.11.mcdr",
+        "size": 82061,
+        "download_count": 5,
+        "created_at": "2026-11-28T17:40:31Z",
+        "browser_download_url": "https://github.com/iL6hua/McQQBot/releases/download/v0.2.11/McQQBot-v0.2.11.mcdr",
+        "hash_md5": "d4cc2ab116755f5bf6b2d226a0a3be0d",
+        "hash_sha256": "eb69f7e6b4680cabf115cf8da955e6be61f01f029ae00c8a372c4f4f8a4ff5a5"
+      },
+      "meta": {
+        "schema_version": 4,
+        "id": "mcqqbot",
+        "name": "McQQBot",
+        "version": "0.2.11",
+        "link": null,
+        "authors": [
+          "McQQBot contributors"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.14.0"
+        },
+        "requirements": [
+          "requests>=2.25",
+          "websocket-client>=1.3"
+        ],
+        "description": {
+          "zh_cn": "Minecraft 与 QQ 群消息互通，使用 QQ 官方机器人（群聊）接口",
+          "en_us": "Bridge Minecraft chat with QQ groups via the official QQ bot API"
+        }
+      }
+    },
+    {
+      "url": "https://github.com/iL6hua/McQQBot/releases/tag/v0.2.10",
+      "name": "McQQBot v0.2.10",
+      "tag_name": "v0.2.10",
+      "created_at": "2026-11-28T14:21:09Z",
+      "description": "本次更新让 `#cmd` 执行服务器命令后，把服务器返回内容转发回 QQ。\r\n\r\n## 本次更新\r\n\r\n- `#cmd` 执行后会收集服务器日志输出，并回传到发起命令的 QQ 群。\r\n- 单条命令示例：\r\n\r\n```text\r\n#cmd list\r\n```\r\n\r\n回复：\r\n\r\n```text\r\n/list 返回： There are 0 of a max of 20 players online:\r\n```\r\n\r\n- 批量命令的输出会合并成一条回复，命令和返回内容都用 ` / ` 分隔：\r\n\r\n```text\r\n/time set day / /time set night 返回： Set the time to 1000 / Set the time to 13000 / No player was found\r\n```\r\n\r\n- 使用 0.8 秒静默窗口收集输出，最长等待 5 秒。\r\n- 没有收到服务器返回时提示“未收到服务器返回内容”。\r\n- 服务端已关闭但 MCDR/QQ 网关仍在运行时，不再发送 `tellraw`，避免 MCDR 的“服务端已关闭”警告。\r\n\r\n## 升级\r\n\r\n1. 删除 `plugins/` 中旧的 `McQQBot-*.mcdr`；\r\n2. 放入 `McQQBot-v0.2.10.mcdr`；\r\n3. 重启 MCDR，或执行：\r\n\r\n```text\r\n!!MCDR reload plugin mcqqbot\r\n```\r\n\r\n本次没有新增配置项，原有 `config.json` 可直接沿用。\r\n\r\n## 兼容性\r\n\r\n- MCDReforged：>= 2.14（开发验证 2.16.3）\r\n- Python：3.9+（推荐 3.11/3.12）\r\n- Minecraft：1.21.11 + Fabric 0.20.1 已实测\r\n\r\n## 校验\r\n\r\n```text\r\nSHA256: 917E0A3F692006523548CED429DBBCA60D147516E4DFFCFD7A136ED255F3A738\r\nSize:   79,826 bytes\r\n```\r\n\r\n## 许可证\r\n\r\nGPL-3.0-only。",
+      "prerelease": false,
+      "asset": {
+        "id": 804835437,
+        "name": "McQQBot-v0.2.10.mcdr",
+        "size": 79826,
+        "download_count": 5,
+        "created_at": "2026-11-28T14:24:43Z",
+        "browser_download_url": "https://github.com/iL6hua/McQQBot/releases/download/v0.2.10/McQQBot-v0.2.10.mcdr",
+        "hash_md5": "f4304703f100a7f0122d57c74870e749",
+        "hash_sha256": "917e0a3f692006523548ced429dbbca60d147516e4dffcfd7a136ed255f3a738"
+      },
+      "meta": {
+        "schema_version": 4,
+        "id": "mcqqbot",
+        "name": "McQQBot",
+        "version": "0.2.10",
+        "link": null,
+        "authors": [
+          "McQQBot contributors"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.14.0"
+        },
+        "requirements": [
+          "requests>=2.25",
+          "websocket-client>=1.3"
+        ],
+        "description": {
+          "zh_cn": "Minecraft 与 QQ 群消息互通，使用 QQ 官方机器人（群聊）接口",
+          "en_us": "Bridge Minecraft chat with QQ groups via the official QQ bot API"
+        }
+      }
+    },
+    {
+      "url": "https://github.com/iL6hua/McQQBot/releases/tag/v0.2.9",
+      "name": "McQQBot v0.2.9",
+      "tag_name": "v0.2.9",
+      "created_at": "2026-11-28T14:06:24Z",
+      "description": "这是一个修复版本，主要解决服务端关闭后插件仍尝试发送 `tellraw` 导致 MCDR 警告的问题。\r\n\r\n## 修复内容\r\n\r\n- 服务端已关闭、但 MCDR/QQ 网关仍在运行时，不再向服务端标准输入发送 `tellraw`。\r\n- 服务端关闭期间收到的 QQ 消息会直接丢弃，不会积压到开服后乱发。\r\n- 增加发送异常捕获，避免单条消息失败导致任务线程刷异常。\r\n- `#cmd` 的服务器命令发送也增加了同样的异常保护。\r\n\r\n## 升级\r\n\r\n1. 删除 `plugins/` 中旧的 `McQQBot-*.mcdr`；\r\n2. 放入 `McQQBot-v0.2.9.mcdr`；\r\n3. 重启 MCDR，或执行：\r\n\r\n```text\r\n!!MCDR reload plugin mcqqbot\r\n```\r\n\r\n本次没有新增配置项，原有 `config.json` 可直接沿用。\r\n\r\n## 兼容性\r\n\r\n- MCDReforged：>= 2.14（开发验证 2.16.3）\r\n- Python：3.9+（推荐 3.11/3.12）\r\n- Minecraft：1.21.11 + Fabric 0.20.1 已实测\r\n\r\n## 校验\r\n\r\n```text\r\nSHA256: 0D7438F32231CAAC35BE42E51FCC87AE7F24A184E9F3E40D2FE758B8CCFB593F\r\nSize:   79,077 bytes\r\n```\r\n\r\n## 许可证\r\n\r\nGPL-3.0-only。",
+      "prerelease": false,
+      "asset": {
+        "id": 804784045,
+        "name": "McQQBot-v0.2.9.mcdr",
+        "size": 79077,
+        "download_count": 4,
+        "created_at": "2026-11-28T14:08:06Z",
+        "browser_download_url": "https://github.com/iL6hua/McQQBot/releases/download/v0.2.9/McQQBot-v0.2.9.mcdr",
+        "hash_md5": "df7c09ef953c967d66b01a4c89bdd67a",
+        "hash_sha256": "0d7438f32231caac35be42e51fcc87ae7f24a184e9f3e40d2fe758b8ccfb593f"
+      },
+      "meta": {
+        "schema_version": 4,
+        "id": "mcqqbot",
+        "name": "McQQBot",
+        "version": "0.2.9",
+        "link": null,
+        "authors": [
+          "McQQBot contributors"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.14.0"
+        },
+        "requirements": [
+          "requests>=2.25",
+          "websocket-client>=1.3"
+        ],
+        "description": {
+          "zh_cn": "Minecraft 与 QQ 群消息互通，使用 QQ 官方机器人（群聊）接口",
+          "en_us": "Bridge Minecraft chat with QQ groups via the official QQ bot API"
+        }
+      }
+    },
+    {
+      "url": "https://github.com/iL6hua/McQQBot/releases/tag/v0.2.8",
+      "name": "McQQBot v0.2.8",
+      "tag_name": "v0.2.8",
+      "created_at": "2026-11-28T13:51:26Z",
+      "description": "MCDReforged 插件：让 Minecraft 服务器与 QQ 群双向互通。基于 QQ 官方群机器人 API v2（非 OneBot），不需要 go-cqhttp 或公网回调。\r\n\r\n本次更新统一了 QQ → 游戏的消息规则：全量消息模式恢复自动转发；只 @机器人 时使用 `#send` 发送；同时支持 `@机器人#help` 这类命令写法。\r\n\r\n## 本次更新\r\n\r\n- 开启「接收全量消息」后，普通群聊恢复自动转发到游戏。\r\n- 未开启全量消息时，只 @机器人 的普通内容不再自动转发，需使用 `#send <消息>`。\r\n- 支持 `@机器人#help`、`@机器人 #help`、`@机器人#whoami` 等写法，命令会正常执行。\r\n- 全量模式下对机器人的 @ 命令同样会执行。\r\n- `#send` 在两种模式下都可用于发送消息到游戏。\r\n- 管理命令权限保持收紧：`!!mcqq members/send/mcdr/reload/reconnect` 需要 MCDR 权限 3（admin）。\r\n\r\n## 行为速查\r\n\r\n| 场景 | 行为 |\r\n| --- | --- |\r\n| 全量消息模式，直接发言 | 自动转发到游戏 |\r\n| 未开启全量消息，普通聊天 | 不自动转发；使用 `@机器人 #send 内容` |\r\n| `@机器人 #help` | 执行命令 |\r\n| `@机器人#whoami` | 执行命令（无空格也可以） |\r\n| 开启全量消息后直接发 `#status` | 执行命令，无需 @ |\r\n| `#send 内容` | 发送到游戏 |\r\n\r\n> 其他 QQ 机器人开启 `accept_bot_messages` 后，仍只允许通过 `#send` 转发，其他命令会被忽略，避免机器人互相触发。\r\n\r\n## 升级\r\n\r\n1. 删除 `plugins/` 中旧版本的 `McQQBot-*.mcdr`；\r\n2. 放入 `McQQBot-v0.2.8.mcdr`；\r\n3. 重启 MCDR，或执行：\r\n\r\n```text\r\n!!MCDR reload plugin mcqqbot\r\n```\r\n\r\n本次没有新增必填配置，原有 `config.json` 可直接沿用。\r\n\r\n## 兼容性\r\n\r\n- MCDReforged：>= 2.14（开发验证 2.16.3）\r\n- Python：3.9+（推荐 3.11/3.12）\r\n- Minecraft：1.21.11 + Fabric 0.20.1 已实测；1.8+ 基础文本可用，1.12+ 支持成就转发\r\n- 服务端：Vanilla / Fabric / Paper / Spigot 理论兼容；Forge/自定义日志格式可能需要调整\r\n\r\n## 校验\r\n\r\n```text\r\nSHA256: A6F450308E37CF6628A35883FCB92F76B1E4B7ECC95F25EA0CD6074B3D3B3469\r\nSize:   79,040 bytes\r\n```\r\n\r\n## 许可证\r\n\r\nGPL-3.0-only。分发或修改时请遵守 GPL 条款，并保留版权与许可证声明。",
+      "prerelease": false,
+      "asset": {
+        "id": 804751326,
+        "name": "McQQBot-v0.2.8.mcdr",
+        "size": 79040,
+        "download_count": 4,
+        "created_at": "2026-11-28T13:56:46Z",
+        "browser_download_url": "https://github.com/iL6hua/McQQBot/releases/download/v0.2.8/McQQBot-v0.2.8.mcdr",
+        "hash_md5": "020eff863dcc6223036e7c4e4af24071",
+        "hash_sha256": "a6f450308e37cf6628a35883fcb92f76b1e4b7ecc95f25ea0cd6074b3d3b3469"
+      },
+      "meta": {
+        "schema_version": 4,
+        "id": "mcqqbot",
+        "name": "McQQBot",
+        "version": "0.2.8",
+        "link": null,
+        "authors": [
+          "McQQBot contributors"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.14.0"
+        },
+        "requirements": [
+          "requests>=2.25",
+          "websocket-client>=1.3"
+        ],
+        "description": {
+          "zh_cn": "Minecraft 与 QQ 群消息互通，使用 QQ 官方机器人（群聊）接口",
+          "en_us": "Bridge Minecraft chat with QQ groups via the official QQ bot API"
+        }
+      }
+    },
+    {
+      "url": "https://github.com/iL6hua/McQQBot/releases/tag/v0.2.7",
+      "name": "McQQBot v0.2.7",
+      "tag_name": "v0.2.7",
+      "created_at": "2026-11-28T10:09:50Z",
+      "description": "本次更新新增了游戏内执行 MCDR 命令的入口，并收紧了管理命令的权限：所有会改变状态或执行命令的操作统一要求 MCDR 权限 3（admin），只读的 `status` 仍然公开。\r\n\r\n## 新增：游戏内也能执行 MCDR 命令\r\n\r\n新增命令：\r\n\r\n```text\r\n!!mcqq mcdr <MCDR命令>\r\n```\r\n\r\n示例：\r\n\r\n```text\r\n!!mcqq mcdr MCDR status\r\n!!mcqq mcdr !!mcqq status\r\n```\r\n\r\n特点：\r\n\r\n- 游戏内和控制台都可以使用；\r\n- `!!` 前缀可以省略，插件会自动补全；\r\n- 以**执行者自身权限**运行，不会提权；\r\n- 内部命令仍由 MCDR 命令系统按原权限校验；\r\n- 禁止通过 `!!mcqq mcdr` 递归执行自身（`!!mcqq mcdr mcqq mcdr ...` 会被拒绝）。\r\n\r\n例如 admin 可以执行 `!!mcqq mcdr MCDR status`，但执行 `!!mcqq mcdr MCDR stop` 仍会被 owner 权限拦截。\r\n\r\n## 权限调整：管理命令统一 admin\r\n\r\n从 0.2.7 开始，以下命令需要 MCDR 权限 3（admin）：\r\n\r\n| 命令 | 权限 |\r\n| --- | --- |\r\n| `!!mcqq` / `!!mcqq status` | 公开 |\r\n| `!!mcqq mcdr <MCDR命令>` | 3（admin） |\r\n| `!!mcqq members` | 3（admin） |\r\n| `!!mcqq send <消息>` | 3（admin） |\r\n| `!!mcqq reload` | 3（admin） |\r\n| `!!mcqq reconnect` | 3（admin） |\r\n\r\nQQ 侧命令不变：\r\n\r\n- `#help`、`#status`、`#whoami` 保持公开；\r\n- `#cmd`、`#mcdr` 仍仅限管理员；\r\n- `commands.allow_mcdr_command` 仍只控制 QQ 的 `#mcdr`，不影响游戏内 `!!mcqq mcdr`。\r\n\r\n## 升级说明\r\n\r\n1. 删除 `plugins/` 里旧的 `McQQBot-v0.2.5.mcdr` 。\r\n2. 放入 `McQQBot-v0.2.7.mcdr`。\r\n3. 重启 MCDR，或执行：\r\n\r\n```text\r\n!!MCDR reload plugin mcqqbot\r\n```\r\n\r\n4. 如果游戏内玩家需要使用 `!!mcqq mcdr`，在控制台授予 admin：\r\n\r\n```text\r\n!!MCDR permission set <玩家名> admin\r\n```\r\n\r\n本次没有新增配置项，原有 `config.json` 可直接沿用。\r\n\r\n## 兼容性\r\n\r\n- MCDReforged：>= 2.14（开发验证 2.16.3）\r\n- Python：3.9+（推荐 3.11/3.12）\r\n- Minecraft：1.21.11 + Fabric 0.20.1 已实测；1.8+ 基础文本可用，1.12+ 支持成就转发\r\n- 服务端：Vanilla / Fabric / Paper / Spigot 理论兼容；Forge/自定义日志格式可能需要调整\r\n\r\n## 校验\r\n\r\n```text\r\nSHA256: 657FE3734E316060D066B5E73EEEE685B510BD65AF8BE7FEA00DFDE8A636133C\r\nSize:   77,848 bytes\r\n```\r\n\r\n## 许可证\r\n\r\nGPL-3.0-only。分发或修改时请遵守 GPL 条款，并保留版权与许可证声明。",
+      "prerelease": false,
+      "asset": {
+        "id": 804128010,
+        "name": "McQQBot-v0.2.7.mcdr",
+        "size": 77848,
+        "download_count": 5,
+        "created_at": "2026-11-28T10:16:20Z",
+        "browser_download_url": "https://github.com/iL6hua/McQQBot/releases/download/v0.2.7/McQQBot-v0.2.7.mcdr",
+        "hash_md5": "edb6be707ba5b70c6270139d826ef8ab",
+        "hash_sha256": "657fe3734e316060d066b5e73eeee685b510bd65af8be7fea00dfde8a636133c"
+      },
+      "meta": {
+        "schema_version": 4,
+        "id": "mcqqbot",
+        "name": "McQQBot",
+        "version": "0.2.7",
+        "link": null,
+        "authors": [
+          "McQQBot contributors"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.14.0"
+        },
+        "requirements": [
+          "requests>=2.25",
+          "websocket-client>=1.3"
+        ],
+        "description": {
+          "zh_cn": "Minecraft 与 QQ 群消息互通，使用 QQ 官方机器人（群聊）接口",
+          "en_us": "Bridge Minecraft chat with QQ groups via the official QQ bot API"
+        }
+      }
+    },
+    {
+      "url": "https://github.com/iL6hua/McQQBot/releases/tag/v0.2.5",
+      "name": "McQQBot v0.2.5",
+      "tag_name": "v0.2.5",
+      "created_at": "2026-11-27T15:26:36Z",
+      "description": "MCDReforged 插件：让 Minecraft 服务器与 QQ 群双向互通。基于 QQ 官方群机器人 API v2，不依赖 OneBot / go-cqhttp。\r\n\r\n这是 McQQBot 的首个公开版本。\r\n\r\n## 主要功能\r\n\r\n- **双向聊天**：MC 聊天转发到 QQ，QQ 消息以 `[QQ] <昵称> 内容` 转发到游戏内。\r\n- **@ 提及**：QQ 的 @ 会还原成 `@昵称`，MC 玩家名也会在 QQ 侧高亮。\r\n- **群内命令**：`#help`、`#status`、`#whoami`；管理员可用 `#cmd` 执行服务器控制台命令，用 `#mcdr` 执行 MCDR 命令。\r\n- **服务器事件**：上下线、启动/停止、加入地域、成就/挑战/目标、玩家死亡、命名生物死亡，均可选转发。\r\n- **死亡消息中文化**：命名生物显示中文生物名，死亡原因翻译成中文，例如 `猪「小白」 被 Steve 杀死`。\r\n- **发送策略**：被动回复优先，主动消息兜底；主动消息每日配额持久化，支持合并、限流、去重和断线重连。\r\n- **配置灵活**：支持多群、成员别名、消息模板、URL/正则过滤、环境变量存放密钥。\r\n\r\n## 0.2.5 重点\r\n\r\n- 新增 `#mcdr <MCDR命令>`，通过 MCDR 命令系统执行 `!!` 命令，并把回复转发回 QQ。\r\n- 新增 `commands.allow_mcdr_command`，默认关闭，仅管理员可用。\r\n- `#cmd` 仍然只执行服务器控制台命令；`#mcdr` 用于 `!!MCDR ...`、`!!mcqq ...` 和其他 MCDR 插件命令。\r\n\r\n## 安装\r\n\r\n1. 下载 `McQQBot-v0.2.5.mcdr`，放入 MCDR 的 `plugins/` 目录。\r\n2. 用启动 MCDR 的 Python 安装依赖：\r\n\r\n```bash\r\npip install \"requests>=2.25\" \"websocket-client>=1.3\"\r\n```\r\n\r\n或使用 PIM：\r\n\r\n```bash\r\nmcdreforged pim pipi plugins/McQQBot-v0.2.5.mcdr\r\n```\r\n\r\n3. 启动 MCDR，编辑 `config/mcqqbot/config.json`，至少填写：\r\n\r\n```json\r\n{\r\n  \"qq\": {\r\n    \"appid\": \"你的 AppID\",\r\n    \"secret\": \"你的 AppSecret\",\r\n    \"group_openids\": [\"目标群的 group_openid\"]\r\n  }\r\n}\r\n```\r\n\r\n4. 执行 `!!MCDR reload plugin mcqqbot`，再用 `!!mcqq status` 检查网关连接。\r\n\r\n## 兼容性\r\n\r\n- MCDReforged：>= 2.14（开发验证 2.16.3）\r\n- Python：3.9+（推荐 3.11/3.12）\r\n- Minecraft：1.21.11 + Fabric 0.20.1 已实测；1.8+ 基础文本可用，1.12+ 支持成就转发\r\n- 服务端：Vanilla / Fabric / Paper / Spigot 理论兼容；Forge/自定义日志格式可能需要调整\r\n\r\n## 已知限制\r\n\r\n- 只支持 QQ 群，不支持频道、C2C 私聊和群管理接口。\r\n- 只处理文本；图片/语音/文件在游戏内只显示为占位符。\r\n- 群机器人默认只能收到 @ 它的消息；需要群主开启「接收全量消息」才能转发普通聊天。\r\n- 被动回复窗口 60 分钟、同一消息最多 5 条；主动消息受配额和权限限制。\r\n- 命名生物中文名映射基于 1.21.11；其他版本未知实体会显示“未知生物”，可用 `notify.entity_names` 覆盖。\r\n\r\n## 校验\r\n\r\n```text\r\nSHA256: A457E1156B12DFB2AE882EB3C18A1FB1E1528DE9516444DB10601629ABC0421E\r\nSize:   77,342 bytes\r\n```\r\n\r\n## 许可证\r\n\r\nGPL-3.0-only。分发或修改时请遵守 GPL 条款，并保留版权与许可证声明。",
+      "prerelease": false,
+      "asset": {
+        "id": 801048774,
+        "name": "McQQBot-v0.2.5.mcdr",
+        "size": 77342,
+        "download_count": 5,
+        "created_at": "2026-11-27T15:41:08Z",
+        "browser_download_url": "https://github.com/iL6hua/McQQBot/releases/download/v0.2.5/McQQBot-v0.2.5.mcdr",
+        "hash_md5": "19e042fca3b8946842b51098387f55a9",
+        "hash_sha256": "a457e1156b12dfb2ae882eb3c18a1fb1e1528de9516444db10601629abc0421e"
+      },
+      "meta": {
+        "schema_version": 4,
+        "id": "mcqqbot",
+        "name": "McQQBot",
+        "version": "0.2.5",
+        "link": null,
+        "authors": [
+          "McQQBot contributors"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.14.0"
+        },
+        "requirements": [
+          "requests>=2.25",
+          "websocket-client>=1.3"
+        ],
+        "description": {
+          "zh_cn": "Minecraft 与 QQ 群消息互通，使用 QQ 官方机器人（群聊）接口",
+          "en_us": "Bridge Minecraft chat with QQ groups via the official QQ bot API"
+        }
+      }
+    }
+  ]
+}

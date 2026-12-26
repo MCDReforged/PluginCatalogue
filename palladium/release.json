@@ -1,0 +1,84 @@
+{
+  "schema_version": 8,
+  "id": "palladium",
+  "latest_version": "26.12.21",
+  "latest_version_index": 0,
+  "releases": [
+    {
+      "url": "https://github.com/HzSKYMirror/Palladium/releases/tag/v26.12.21",
+      "name": "26.12.21",
+      "tag_name": "v26.12.21",
+      "created_at": "2026-12-20T23:17:13Z",
+      "description": "Palladium 26.12.21 — Satori 连接 API 插件：WS 收事件 + HTTP 发消息、自动识别登录、断线重连、XML 转义，供其它 MCDR 插件复用。\n\n新增 `debug` 开关与日志分级；中文插件描述更新，QQ 官方机器人 / Telegram 等平台均可转成 Satori 协议接入。",
+      "prerelease": false,
+      "asset": {
+        "id": 912995163,
+        "name": "Palladium-26.12.21.mcdr",
+        "size": 25076,
+        "download_count": 3,
+        "created_at": "2026-12-20T23:18:02Z",
+        "browser_download_url": "https://github.com/HzSKYMirror/Palladium/releases/download/v26.12.21/Palladium-26.12.21.mcdr",
+        "hash_md5": "2ea432267cb92f71fb53a1ab9dff0d06",
+        "hash_sha256": "d23b4eab8da95b45adf21003d23508257efb016542711e9002b4de3dc7755d0b"
+      },
+      "meta": {
+        "schema_version": 4,
+        "id": "palladium",
+        "name": "Palladium",
+        "version": "26.12.21",
+        "link": "https://www.skymirror.top",
+        "authors": [
+          "云镜之端"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.6.0"
+        },
+        "requirements": [
+          "websocket-client>=1.6"
+        ],
+        "description": {
+          "zh_cn": "钯 — Satori连接API：连接Satori服务端，提供收发消息、群名查询与事件订阅接口，供其它插件复用。QQ官方机器人/Telegram等平台均可转成Satori协议",
+          "en_us": "Palladium - Satori connection API: connects to a Satori server and exposes send/receive, channel lookup and event subscription for other MCDR plugins."
+        }
+      }
+    },
+    {
+      "url": "https://github.com/HzSKYMirror/Palladium/releases/tag/v26.12.20",
+      "name": "26.12.20",
+      "tag_name": "v26.12.20",
+      "created_at": "2026-12-20T00:26:06Z",
+      "description": "Palladium 26.12.20 — 独立 Satori 连接 API 插件：WS 收事件 + HTTP 发消息、自动识别登录、断线重连、XML 转义，供其它 MCDR 插件复用。\n\n修复：配置中的浮点项（如 `reconnect_min_seconds: 1.0`）被 ruamel.yaml 解析为 `ScalarFloat`，导致配置读取失败并回退默认值。",
+      "prerelease": false,
+      "asset": {
+        "id": 908335707,
+        "name": "Palladium-26.12.20.mcdr",
+        "size": 25026,
+        "download_count": 3,
+        "created_at": "2026-12-20T00:26:29Z",
+        "browser_download_url": "https://github.com/HzSKYMirror/Palladium/releases/download/v26.12.20/Palladium-26.12.20.mcdr",
+        "hash_md5": "a2549f3c8663b018fb2111ceba91eed4",
+        "hash_sha256": "552fe2a1ae77031de5f9c51d1cae1d51dc72a95c174e1c4185bd22f4ae26edf1"
+      },
+      "meta": {
+        "schema_version": 4,
+        "id": "palladium",
+        "name": "Palladium",
+        "version": "26.12.20",
+        "link": "https://www.skymirror.top",
+        "authors": [
+          "云镜之端"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.6.0"
+        },
+        "requirements": [
+          "websocket-client>=1.6"
+        ],
+        "description": {
+          "zh_cn": "钯 — Satori 连接 API：连接 Satori 服务端，提供收发消息、群名查询与事件订阅接口，供其它 MCDR 插件复用。",
+          "en_us": "Palladium - Satori connection API: connects to a Satori server and exposes send/receive, channel lookup and event subscription for other MCDR plugins."
+        }
+      }
+    }
+  ]
+}

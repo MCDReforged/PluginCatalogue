@@ -1,0 +1,166 @@
+{
+  "schema_version": 8,
+  "id": "platinum",
+  "latest_version": "26.12.21",
+  "latest_version_index": 0,
+  "releases": [
+    {
+      "url": "https://github.com/HzSKYMirror/Platinum/releases/tag/v26.12.21",
+      "name": "26.12.21",
+      "tag_name": "v26.12.21",
+      "created_at": "2026-12-20T00:31:40Z",
+      "description": "Platinum 26.12.21 — 群服互联：基于 Palladium 的 Satori API，在 Minecraft 服务器与群聊之间双向转发消息，支持过滤词、消息格式、转发前缀、多群分别监听/转发。\n\n精简启动日志并将详细日志交由 `debug` 开关控制；同步更新中英文 README，兼容配置自动补齐。",
+      "prerelease": false,
+      "asset": {
+        "id": 912995268,
+        "name": "Platinum-26.12.21.mcdr",
+        "size": 30435,
+        "download_count": 3,
+        "created_at": "2026-12-20T23:18:04Z",
+        "browser_download_url": "https://github.com/HzSKYMirror/Platinum/releases/download/v26.12.21/Platinum-26.12.21.mcdr",
+        "hash_md5": "3e69836f17f4b827c6f41e8f587c0177",
+        "hash_sha256": "eabee7fdbe6508164e26b4c5c1e80ca17be1d829649e9453796f4b5a661c226a"
+      },
+      "meta": {
+        "schema_version": 4,
+        "id": "platinum",
+        "name": "Platinum",
+        "version": "26.12.21",
+        "link": "https://www.skymirror.top",
+        "authors": [
+          "云镜之端"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.6.0",
+          "palladium": ">=26.12.20",
+          "online_player_api": ">=1.2.0"
+        },
+        "requirements": [
+          "websocket-client>=1.6"
+        ],
+        "description": {
+          "zh_cn": "铂 — 群服互联：调用 Palladium 的 Satori API，在 Minecraft 服务器与群聊之间双向转发消息，支持过滤词、消息格式、转发前缀、多群分别监听/转发。",
+          "en_us": "Platinum - bridge Minecraft server chat and Satori group chats via the Palladium API: bidirectional forwarding with filters, formats, required prefix and per-group listen/forward settings."
+        }
+      }
+    },
+    {
+      "url": "https://github.com/HzSKYMirror/Platinum/releases/tag/v26.12.20",
+      "name": "26.12.20",
+      "tag_name": "v26.12.20",
+      "created_at": "2026-12-20T00:26:06Z",
+      "description": "Platinum 26.12.20 — Satori 连接已抽离到 Palladium 插件 API。群服互联：聊天/加入/离开转发、过滤词、消息格式、前缀、多群分别监听/转发、群名映射。",
+      "prerelease": false,
+      "asset": {
+        "id": 908335866,
+        "name": "Platinum-26.12.20.mcdr",
+        "size": 30436,
+        "download_count": 3,
+        "created_at": "2026-12-20T00:26:31Z",
+        "browser_download_url": "https://github.com/HzSKYMirror/Platinum/releases/download/v26.12.20/Platinum-26.12.20.mcdr",
+        "hash_md5": "5484586f83a0922fa3bdbfd0c702c0da",
+        "hash_sha256": "47872970f6af5d5138b3eaeb8ecfac6f9efc3b27745208fddca35d1a57cbca94"
+      },
+      "meta": {
+        "schema_version": 4,
+        "id": "platinum",
+        "name": "Platinum",
+        "version": "26.12.20",
+        "link": "https://www.skymirror.top",
+        "authors": [
+          "云镜之端"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.6.0",
+          "palladium": ">=26.12.20",
+          "online_player_api": ">=1.2.0"
+        },
+        "requirements": [
+          "websocket-client>=1.6"
+        ],
+        "description": {
+          "zh_cn": "铂 — 群服互联：调用 Palladium 的 Satori API，在 Minecraft 服务器与群聊之间双向转发消息，支持过滤词、消息格式、转发前缀、多群分别监听/转发。",
+          "en_us": "Platinum - bridge Minecraft server chat and Satori group chats via the Palladium API: bidirectional forwarding with filters, formats, required prefix and per-group listen/forward settings."
+        }
+      }
+    },
+    {
+      "url": "https://github.com/HzSKYMirror/Platinum/releases/tag/v26.12.19",
+      "name": "26.12.19",
+      "tag_name": "v26.12.19",
+      "created_at": "2026-12-18T19:15:31Z",
+      "description": "Platinum 26.12.19 — MCDReforged 群服互联插件（Satori 客户端）。支持游戏↔群聊天、玩家加入/离开转发、过滤词、可定制消息格式、转发前缀、多群分别监听/转发、群名映射、断线重连上限。本版：移除死亡消息转发与 mg_events 依赖；修复群内 `<>` 前缀显示；WS 瞬时断连仍可发送。详见 README.md / README.en.md。",
+      "prerelease": false,
+      "asset": {
+        "id": 902622849,
+        "name": "Platinum-26.12.19.mcdr",
+        "size": 35958,
+        "download_count": 4,
+        "created_at": "2026-12-18T19:15:45Z",
+        "browser_download_url": "https://github.com/HzSKYMirror/Platinum/releases/download/v26.12.19/Platinum-26.12.19.mcdr",
+        "hash_md5": "6ce2defcedd4f57c90037ce6ea4d4702",
+        "hash_sha256": "70000b317cd5d60827cd2c04f58d779c26854d4e4067a78a5d410ecfdaa9cb36"
+      },
+      "meta": {
+        "schema_version": 4,
+        "id": "platinum",
+        "name": "Platinum",
+        "version": "26.12.19",
+        "link": "https://www.skymirror.top",
+        "authors": [
+          "云镜之端"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.6.0",
+          "online_player_api": ">=1.2.0"
+        },
+        "requirements": [
+          "websocket-client>=1.6"
+        ],
+        "description": {
+          "zh_cn": "铂 — 群服互联：基于**Satori协议**，协议适配的平台众多：QQ官方机器人可用！",
+          "en_us": "Platinum - bridge Minecraft server chat and Satori-based group chats: bidirectional forwarding with filters, formats, required prefix and per-group listen/forward settings."
+        }
+      }
+    },
+    {
+      "url": "https://github.com/HzSKYMirror/Platinum/releases/tag/v26.12.18",
+      "name": "26.12.18",
+      "tag_name": "v26.12.18",
+      "created_at": "2026-12-17T18:52:58Z",
+      "description": "Platinum 26.12.18 — MCDReforged 群服互联插件（Satori 客户端）。支持过滤词、可定制消息格式、转发前缀、多群分别监听/转发、群名映射、断线重连上限。详见 README.md / README.en.md。",
+      "prerelease": false,
+      "asset": {
+        "id": 902614913,
+        "name": "Platinum-26.12.18.mcdr",
+        "size": 35958,
+        "download_count": 4,
+        "created_at": "2026-12-18T19:13:34Z",
+        "browser_download_url": "https://github.com/HzSKYMirror/Platinum/releases/download/v26.12.18/Platinum-26.12.18.mcdr",
+        "hash_md5": "8ff0625dfc5bd2b59cd08a4641953c49",
+        "hash_sha256": "2f56f7e6f3e254579d92074707b77163c55e9d6427c53634a21aeae675fa6f03"
+      },
+      "meta": {
+        "schema_version": 4,
+        "id": "platinum",
+        "name": "Platinum",
+        "version": "26.12.18",
+        "link": "https://www.skymirror.top",
+        "authors": [
+          "云镜之端"
+        ],
+        "dependencies": {
+          "mcdreforged": ">=2.6.0",
+          "online_player_api": ">=1.2.0"
+        },
+        "requirements": [
+          "websocket-client>=1.6"
+        ],
+        "description": {
+          "zh_cn": "铂 — 群服互联：基于**Satori协议**，协议适配的平台众多：QQ官方机器人可用！",
+          "en_us": "Platinum - bridge Minecraft server chat and Satori-based group chats: bidirectional forwarding with filters, formats, required prefix and per-group listen/forward settings."
+        }
+      }
+    }
+  ]
+}
