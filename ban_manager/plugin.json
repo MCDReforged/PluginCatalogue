@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "ban_manager",
+  "authors": [
+    "chuan_yi_awa"
+  ],
+  "repository": "https://github.com/wellcy666/BanManager",
+  "branch": "main",
+  "related_path": "src",
+  "labels": [
+    "management"
+  ],
+  "introduction": {
+    "en_us": "# BanManager\n\nMCDReforged 玩家封禁管理插件：支持限时封禁、到期自动解封、封禁列表悬停查看详情。\n\n## 特性\n\n- 限时封禁：`1y1d1h1m1s` 语法，省略时长即永久\n- 到期自动解封，服务端重启后自动补偿\n- 写入服务端黑名单，玩家连接被拒，**不会加载区块**\n- 封禁页面显示原因与解封时间（原版 `/ban` 的 reason 会展示给被拒玩家）\n- 封禁列表三列对齐，鼠标悬停看详情，OP 可直接点 `[解封]`\n- 数据原子写入，文件损坏自动备份，不会丢记录\n\n## 安装\n\n1. 从 [Releases](https://github.com/wellcy666/BanManager/releases) 下载 `BanManager-x.y.z.mcdr`\n2. 放入 MCDR 的 `plugins/` 目录\n3. 重启 MCDR\n\n要求 MCDR >= 2.6.0，无需额外 Python 依赖。\n\n## 命令\n\n| 命令                          | 说明           | 权限                |\n| --------------------------- | ------------ | ----------------- |\n| `!!ban add <玩家> <原因> [-时长]` | 封禁玩家，省略时长即永久 | `perm`（默认 3）      |\n| `!!ban <玩家> <原因> [-时长]`     | 同上，简写        | 同上                |\n| `!!ban remove <玩家>`         | 解除封禁         | 同上                |\n| `!!ban list [页码]`           | 查看封禁列表       | `list_perm`（默认 0） |\n| `!!ban help`                | 显示帮助         | 所有人               |\n\n示例：\n\n```\n!!ban add 111 破坏机器 该罚 -1y1d1h1s\n[封禁] 111 已被封禁 | 原因: 破坏机器 该罚 | 封禁时间: 1年1天1小时1秒\n\n!!ban add Steve 恶意刷屏\n[封禁] Steve 已被封禁 | 原因: 恶意刷屏 | 封禁时间: 永久\n```\n\n`!!ban list` 输出：\n\n```\n------ 封禁列表 (3) ------\n|-> Alex  | 2026-12-05 20:54 | 剩余 1小时59分钟  [解封]\n|-> Steve | 2026-12-05 20:54 | 永久              [解封]\n|-> 111   | 2026-12-05 20:54 | 剩余 1年1天       [解封]\n<<< 第1页/共1页 >>>\n```\n\n把鼠标悬停在玩家名上，可查看原因、操作者、封禁时间、封禁时长、到期时间与剩余时间。点击名字会补全 `!!ban remove <玩家>`，避免误操作。\n\n## 时长格式\n\n`<数字><单位>` 连续书写，单位可选 `y` `d` `h` `m` `s`，顺序随意，大小写不敏感：\n\n| 单位  | 含义  | 换算    |\n| --- | --- | ----- |\n| `y` | 年   | 365 天 |\n| `d` | 天   | 24 小时 |\n| `h` | 小时  | 60 分钟 |\n| `m` | 分钟  | 60 秒  |\n| `s` | 秒   | —     |\n\n例：`1y1d1h1s`、`2h30m`、`30d`、`1m`。上限 100 年。\n\n## 配置\n\n首次加载生成 `config/ban_manager/config.json`：\n\n```json\n{\n    \"perm\": 3,\n    \"list_perm\": 0,\n    \"page\": 10,\n    \"reason\": \"未填写原因\",\n    \"broadcast\": {\n        \"add\": true,\n        \"remove\": true\n    },\n    \"interval\": 60.0,\n    \"ban_cmd\": true\n}\n```\n\n| 键                  | 说明                                   |\n| ------------------ | ------------------------------------ |\n| `perm`             | 执行封禁 / 解封所需 MCDR 权限等级，3 = OP         |\n| `list_perm`        | 查看封禁列表所需权限等级，0 = 所有人                 |\n| `page`             | 列表每页条数                               |\n| `reason`           | 未填写原因时的默认原因                          |\n| `broadcast.add`    | 封禁时是否全服播报                            |\n| `broadcast.remove` | 解封时是否全服播报                            |\n| `interval`         | 后台兜底检查间隔（秒）。进服时会即时检查，这里只负责没人进服时的到期解封 |\n| `ban_cmd`          | 是否调用服务端原版 `ban` / `pardon`           |\n\n### 关于 `ban_cmd`\n\n| 取值         | 效果                                                       |\n| ---------- | -------------------------------------------------------- |\n| `true`（默认） | 写入 `banned-players.json`，玩家连接被拒，进不了世界、不加载区块；封禁页显示原因与解封时间 |\n| `false`    | 不写黑名单，玩家能进服，由插件拦截并提示剩余时间                                 |\n\n默认 `true`，因为它更严格，且不会让被 ban 玩家触发区块加载。\n\n## 工作原理\n\n解封时机有三条路径，互为兜底：\n\n1. **玩家进服时即时检测**：已到期自动解封放行；封禁中则告知剩余时间后踢出\n2. **后台动态等待**：按最近一条记录的到期时间唤醒，没有到期记录时按 `interval` 兜底\n3. **服务端启动补偿**：覆盖关机期间到期的记录，并补发关机期间新增的封禁\n\n数据保存在 `config/ban_manager/bans.json`，采用临时文件 + 原子替换写入；文件损坏时自动备份为 `bans.json.broken` 并重建。\n\n## 开发\n\n```bash\n# 单元测试（不依赖 MCDR）\npython tests/test_ban_manager.py\n```\n\n测试桩位于 `tests/mock_mcdreforged/`，仅用于本地回归，不会打包进插件。\n\n## License\n\nMIT\n"
+  },
+  "introduction_urls": {
+    "en_us": "https://raw.githubusercontent.com/wellcy666/BanManager/main/src/README.md"
+  }
+}

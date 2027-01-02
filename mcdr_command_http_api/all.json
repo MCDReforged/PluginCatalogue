@@ -1,0 +1,180 @@
+{
+  "meta": {
+    "schema_version": 4,
+    "id": "mcdr_command_http_api",
+    "name": "MCDR Command HTTP API",
+    "version": "1.1.1",
+    "link": "https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/main/src/mcdr_command_http_api",
+    "authors": [
+      "Andy Zhang"
+    ],
+    "dependencies": {
+      "fastapi_mcdr": "^2.0.0"
+    },
+    "requirements": [],
+    "description": {
+      "en_us": "Provide an interface for calling MCDR commands via HTTP",
+      "zh_cn": "提供 HTTP 调用 MCDR 命令的接口"
+    }
+  },
+  "plugin": {
+    "schema_version": 1,
+    "id": "mcdr_command_http_api",
+    "authors": [
+      "Andy Zhang"
+    ],
+    "repository": "https://github.com/AnzhiZhang/MCDReforgedPlugins",
+    "branch": "main",
+    "related_path": "src/mcdr_command_http_api",
+    "labels": [
+      "api"
+    ],
+    "introduction": {
+      "en_us": "# MCDR Command HTTP API\n\n> 提供 HTTP 调用 MCDR 命令的接口\n\n## 依赖\n\n| 插件 | 版本 |\n| - | - |\n| [fastapi_mcdr](https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/main/src/fastapi_mcdr) | \\>=2.0.0 |\n\n## 配置\n\n配置文件路径：`config/mcdr_command_http_api/config.json`\n\n| 配置项 | 默认值 | 说明 |\n| - | - | - |\n| `token` | 随机生成 | 接口鉴权 Token，首次加载时自动生成 |\n\n## 接口\n\n所有接口均挂载在 `/mcdr_command_http_api` 路径下。\n\n### 鉴权\n\n请求时需在 HTTP Header 中携带 Bearer Token：\n\n```http\nAuthorization: Bearer <token>\n```\n\n### POST /mcdr_command_http_api/execute\n\n在 MCDR 命令系统中执行一条命令。\n\n#### 请求体\n\n```json\n{\n  \"command\": \"!!MCDR status\",\n  \"timeout\": 2000\n}\n```\n\n| 字段 | 类型 | 说明 |\n| - | - | - |\n| `command` | `string` | 要执行的 MCDR 命令 |\n| `timeout` | `int` | 等待回复的最长时间（ms），默认 `2000`，为 `0` 时不等待，直接返回已收集的回复 |\n\n#### 响应\n\n```json\n{\n  \"status\": \"ok\",\n  \"command\": \"!!MCDR status\",\n  \"reply\": {\n    \"id\": 1,\n    \"is_finished\": false,\n    \"messages\": [\n      \"MCDReforged version: 2.15.7\",\n      \"MCDR state: Running\",\n      \"Server state: Running\",\n      \"Server startup: True\",\n      \"Exit after server stops: True\",\n      \"Rcon: Offline\",\n      \"Plugin count: 5\",\n      \"Server PID: 26804\",\n      \"  cmd.exe: 26804\",\n      \"  └── java.exe: 53608\",\n      \"Info queue load: 0/2048\",\n      \"Task queue load: 0/1048576\",\n      \"Thread count: 13\"\n    ]\n  }\n}\n```\n\n#### reply 收集逻辑\n\n- 大部分插件的命令均能正常响应：即命令回调函数正常释放了 `CommandSource`。\n- 当 `timeout` 为 `0` 时不等待，但如果命令执行完时 `CommandSource` 已释放，`reply.is_finished` 仍为 `true`。\n- 若命令回调函数执行结束后 `CommandSource` 未被释放，则不保证能收到全部消息，且在 `timeout` 毫秒后的消息会被丢弃，以下为可能的技术细节：\n  - 命令回调函数将 `CommandSource` 放到了新的线程，命令回调函数返回后仍然通过 `CommandSource.reply` 回复消息。\n  - 命令回调函数创建了 `CommandSource` 的作用域外部的应用，如将 `CommandSource` 放到了全局列表，且后续有其他方法通过 `CommandSource.reply` 回复消息。\n\n#### reply 结构\n\n| 字段 | 类型 | 说明 |\n| - | - | - |\n| `id` | int | 回复 ID |\n| `is_finished` | bool | 是否返回了命令的全部回复。`true` 表示一定已收集全部回复，`false` 表示不保证回复完整性 |\n| `messages` | list[str] | 回复消息 |\n\n#### 错误码\n\n| 状态码 | 说明 |\n| - | - |\n| `401` | Token 无效 |\n\n## 在线调试\n\n启动 MCDR 后访问 `http://<服务器IP>:8080/mcdr_command_http_api/docs` 可使用 Swagger UI 在线测试接口。\n",
+      "zh_cn": "# MCDR Command HTTP API\n\n> 提供 HTTP 调用 MCDR 命令的接口\n\n## 依赖\n\n| 插件 | 版本 |\n| - | - |\n| [fastapi_mcdr](https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/main/src/fastapi_mcdr) | \\>=2.0.0 |\n\n## 配置\n\n配置文件路径：`config/mcdr_command_http_api/config.json`\n\n| 配置项 | 默认值 | 说明 |\n| - | - | - |\n| `token` | 随机生成 | 接口鉴权 Token，首次加载时自动生成 |\n\n## 接口\n\n所有接口均挂载在 `/mcdr_command_http_api` 路径下。\n\n### 鉴权\n\n请求时需在 HTTP Header 中携带 Bearer Token：\n\n```http\nAuthorization: Bearer <token>\n```\n\n### POST /mcdr_command_http_api/execute\n\n在 MCDR 命令系统中执行一条命令。\n\n#### 请求体\n\n```json\n{\n  \"command\": \"!!MCDR status\",\n  \"timeout\": 2000\n}\n```\n\n| 字段 | 类型 | 说明 |\n| - | - | - |\n| `command` | `string` | 要执行的 MCDR 命令 |\n| `timeout` | `int` | 等待回复的最长时间（ms），默认 `2000`，为 `0` 时不等待，直接返回已收集的回复 |\n\n#### 响应\n\n```json\n{\n  \"status\": \"ok\",\n  \"command\": \"!!MCDR status\",\n  \"reply\": {\n    \"id\": 1,\n    \"is_finished\": false,\n    \"messages\": [\n      \"MCDReforged version: 2.15.7\",\n      \"MCDR state: Running\",\n      \"Server state: Running\",\n      \"Server startup: True\",\n      \"Exit after server stops: True\",\n      \"Rcon: Offline\",\n      \"Plugin count: 5\",\n      \"Server PID: 26804\",\n      \"  cmd.exe: 26804\",\n      \"  └── java.exe: 53608\",\n      \"Info queue load: 0/2048\",\n      \"Task queue load: 0/1048576\",\n      \"Thread count: 13\"\n    ]\n  }\n}\n```\n\n#### reply 收集逻辑\n\n- 大部分插件的命令均能正常响应：即命令回调函数正常释放了 `CommandSource`。\n- 当 `timeout` 为 `0` 时不等待，但如果命令执行完时 `CommandSource` 已释放，`reply.is_finished` 仍为 `true`。\n- 若命令回调函数执行结束后 `CommandSource` 未被释放，则不保证能收到全部消息，且在 `timeout` 毫秒后的消息会被丢弃，以下为可能的技术细节：\n  - 命令回调函数将 `CommandSource` 放到了新的线程，命令回调函数返回后仍然通过 `CommandSource.reply` 回复消息。\n  - 命令回调函数创建了 `CommandSource` 的作用域外部的应用，如将 `CommandSource` 放到了全局列表，且后续有其他方法通过 `CommandSource.reply` 回复消息。\n\n#### reply 结构\n\n| 字段 | 类型 | 说明 |\n| - | - | - |\n| `id` | int | 回复 ID |\n| `is_finished` | bool | 是否返回了命令的全部回复。`true` 表示一定已收集全部回复，`false` 表示不保证回复完整性 |\n| `messages` | list[str] | 回复消息 |\n\n#### 错误码\n\n| 状态码 | 说明 |\n| - | - |\n| `401` | Token 无效 |\n\n## 在线调试\n\n启动 MCDR 后访问 `http://<服务器IP>:8080/mcdr_command_http_api/docs` 可使用 Swagger UI 在线测试接口。\n"
+    },
+    "introduction_urls": {
+      "en_us": "https://raw.githubusercontent.com/AnzhiZhang/MCDReforgedPlugins/main/src/mcdr_command_http_api/README.md",
+      "zh_cn": "https://raw.githubusercontent.com/AnzhiZhang/MCDReforgedPlugins/main/src/mcdr_command_http_api/README.md"
+    }
+  },
+  "release": {
+    "schema_version": 8,
+    "id": "mcdr_command_http_api",
+    "latest_version": "1.1.1",
+    "latest_version_index": 0,
+    "releases": [
+      {
+        "url": "https://github.com/AnzhiZhang/MCDReforgedPlugins/releases/tag/mcdr_command_http_api-v1.1.1",
+        "name": "mcdr_command_http_api: v1.1.1",
+        "tag_name": "mcdr_command_http_api-v1.1.1",
+        "created_at": "2026-12-27T01:02:25Z",
+        "description": "## [1.1.1](https://github.com/AnzhiZhang/MCDReforgedPlugins/compare/mcdr_command_http_api-v1.1.0...mcdr_command_http_api-v1.1.1) (2026-12-27)\n\n\n### Bug Fixes\n\n* **mcdr_command_http_api:** allow fastapi_mcdr 2.x ([aeeee4f](https://github.com/AnzhiZhang/MCDReforgedPlugins/commit/aeeee4fce608847fd91760fa2e79405fdc70c3b1))",
+        "prerelease": false,
+        "asset": {
+          "id": 949554272,
+          "name": "MCDRCommandHTTPAPI-v1.1.1.mcdr",
+          "size": 2262,
+          "download_count": 5,
+          "created_at": "2026-12-27T01:04:21Z",
+          "browser_download_url": "https://github.com/AnzhiZhang/MCDReforgedPlugins/releases/download/mcdr_command_http_api-v1.1.1/MCDRCommandHTTPAPI-v1.1.1.mcdr",
+          "hash_md5": "3f135a45b4f7e820bd9e40efce240587",
+          "hash_sha256": "c82b0f32da93852df36b6946af5a8d8a129ad9abefb19fa58f20b7bd475127f1"
+        },
+        "meta": {
+          "schema_version": 4,
+          "id": "mcdr_command_http_api",
+          "name": "MCDR Command HTTP API",
+          "version": "1.1.1",
+          "link": "https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/main/src/mcdr_command_http_api",
+          "authors": [
+            "Andy Zhang"
+          ],
+          "dependencies": {
+            "fastapi_mcdr": "^2.0.0"
+          },
+          "requirements": [],
+          "description": {
+            "en_us": "Provide an interface for calling MCDR commands via HTTP",
+            "zh_cn": "提供 HTTP 调用 MCDR 命令的接口"
+          }
+        }
+      },
+      {
+        "url": "https://github.com/AnzhiZhang/MCDReforgedPlugins/releases/tag/mcdr_command_http_api-v1.1.0",
+        "name": "mcdr_command_http_api: v1.1.0",
+        "tag_name": "mcdr_command_http_api-v1.1.0",
+        "created_at": "2026-12-26T21:38:09Z",
+        "description": "## [1.1.0](https://github.com/AnzhiZhang/MCDReforgedPlugins/compare/mcdr_command_http_api-v1.0.0...mcdr_command_http_api-v1.1.0) (2026-12-26)\n\n\n### Features\n\n* **mcdr_command_http_api:** return command replies in execute response ([#316](https://github.com/AnzhiZhang/MCDReforgedPlugins/issues/316)) ([bd6beb0](https://github.com/AnzhiZhang/MCDReforgedPlugins/commit/bd6beb0c26d09ed0ae202036b02ac8e9b9e6bdc8))",
+        "prerelease": false,
+        "asset": {
+          "id": 948762220,
+          "name": "MCDRCommandHTTPAPI-v1.1.0.mcdr",
+          "size": 2262,
+          "download_count": 3,
+          "created_at": "2026-12-26T21:39:33Z",
+          "browser_download_url": "https://github.com/AnzhiZhang/MCDReforgedPlugins/releases/download/mcdr_command_http_api-v1.1.0/MCDRCommandHTTPAPI-v1.1.0.mcdr",
+          "hash_md5": "b2d9e806bfa90c8b425c4a3442fa0dca",
+          "hash_sha256": "52d9d0abe3699b1e7056c14860ae44d774a5c08abf94dee7492ccb963eeb5979"
+        },
+        "meta": {
+          "schema_version": 4,
+          "id": "mcdr_command_http_api",
+          "name": "MCDR Command HTTP API",
+          "version": "1.1.0",
+          "link": "https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/main/src/mcdr_command_http_api",
+          "authors": [
+            "Andy Zhang"
+          ],
+          "dependencies": {
+            "fastapi_mcdr": "2.0.0"
+          },
+          "requirements": [],
+          "description": {
+            "en_us": "Provide an interface for calling MCDR commands via HTTP",
+            "zh_cn": "提供 HTTP 调用 MCDR 命令的接口"
+          }
+        }
+      },
+      {
+        "url": "https://github.com/AnzhiZhang/MCDReforgedPlugins/releases/tag/mcdr_command_http_api-v1.0.0",
+        "name": "mcdr_command_http_api: v1.0.0",
+        "tag_name": "mcdr_command_http_api-v1.0.0",
+        "created_at": "2026-04-18T01:17:07Z",
+        "description": "## 1.0.0 (2026-04-18)\n\n\n### Features\n\n* **mcdr_command_http_api:** add initial implementation of HTTP API with FastAPI ([e83a3a6](https://github.com/AnzhiZhang/MCDReforgedPlugins/commit/e83a3a6f4489c83835f76b06667a93223069cbda))\n* **mcdr_command_http_api:** command execution endpoint ([9469d80](https://github.com/AnzhiZhang/MCDReforgedPlugins/commit/9469d804577597e83fbd094a9290d964d9672892))",
+        "prerelease": false,
+        "asset": {
+          "id": 399045659,
+          "name": "MCDRCommandHTTPAPI-v1.0.0.mcdr",
+          "size": 1591,
+          "download_count": 152,
+          "created_at": "2026-04-18T01:19:12Z",
+          "browser_download_url": "https://github.com/AnzhiZhang/MCDReforgedPlugins/releases/download/mcdr_command_http_api-v1.0.0/MCDRCommandHTTPAPI-v1.0.0.mcdr",
+          "hash_md5": "5628f520504ac11594fa7d88e1096eb0",
+          "hash_sha256": "20cd733f480f52d9a9c8006d2df8852a6dbe40b6a845dfe1a7459bd457711534"
+        },
+        "meta": {
+          "schema_version": 4,
+          "id": "mcdr_command_http_api",
+          "name": "MCDR Command HTTP API",
+          "version": "1.0.0",
+          "link": "https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/master/src/mcdr_command_http_api",
+          "authors": [
+            "Andy Zhang"
+          ],
+          "dependencies": {
+            "fastapi_mcdr": "2.0.0"
+          },
+          "requirements": [],
+          "description": {
+            "en_us": "Provide an interface for calling MCDR commands via HTTP",
+            "zh_cn": "提供 HTTP 调用 MCDR 命令的接口"
+          }
+        }
+      }
+    ]
+  },
+  "repository": {
+    "url": "https://github.com/AnzhiZhang/MCDReforgedPlugins",
+    "name": "MCDReforgedPlugins",
+    "full_name": "AnzhiZhang/MCDReforgedPlugins",
+    "html_url": "https://github.com/AnzhiZhang/MCDReforgedPlugins",
+    "description": "MCDReforged Plugins",
+    "archived": false,
+    "stargazers_count": 101,
+    "watchers_count": 101,
+    "forks_count": 55,
+    "readme": "# MCDR Command HTTP API\n\n> 提供 HTTP 调用 MCDR 命令的接口\n\n## 依赖\n\n| 插件 | 版本 |\n| - | - |\n| [fastapi_mcdr](https://github.com/AnzhiZhang/MCDReforgedPlugins/tree/main/src/fastapi_mcdr) | \\>=2.0.0 |\n\n## 配置\n\n配置文件路径：`config/mcdr_command_http_api/config.json`\n\n| 配置项 | 默认值 | 说明 |\n| - | - | - |\n| `token` | 随机生成 | 接口鉴权 Token，首次加载时自动生成 |\n\n## 接口\n\n所有接口均挂载在 `/mcdr_command_http_api` 路径下。\n\n### 鉴权\n\n请求时需在 HTTP Header 中携带 Bearer Token：\n\n```http\nAuthorization: Bearer <token>\n```\n\n### POST /mcdr_command_http_api/execute\n\n在 MCDR 命令系统中执行一条命令。\n\n#### 请求体\n\n```json\n{\n  \"command\": \"!!MCDR status\",\n  \"timeout\": 2000\n}\n```\n\n| 字段 | 类型 | 说明 |\n| - | - | - |\n| `command` | `string` | 要执行的 MCDR 命令 |\n| `timeout` | `int` | 等待回复的最长时间（ms），默认 `2000`，为 `0` 时不等待，直接返回已收集的回复 |\n\n#### 响应\n\n```json\n{\n  \"status\": \"ok\",\n  \"command\": \"!!MCDR status\",\n  \"reply\": {\n    \"id\": 1,\n    \"is_finished\": false,\n    \"messages\": [\n      \"MCDReforged version: 2.15.7\",\n      \"MCDR state: Running\",\n      \"Server state: Running\",\n      \"Server startup: True\",\n      \"Exit after server stops: True\",\n      \"Rcon: Offline\",\n      \"Plugin count: 5\",\n      \"Server PID: 26804\",\n      \"  cmd.exe: 26804\",\n      \"  └── java.exe: 53608\",\n      \"Info queue load: 0/2048\",\n      \"Task queue load: 0/1048576\",\n      \"Thread count: 13\"\n    ]\n  }\n}\n```\n\n#### reply 收集逻辑\n\n- 大部分插件的命令均能正常响应：即命令回调函数正常释放了 `CommandSource`。\n- 当 `timeout` 为 `0` 时不等待，但如果命令执行完时 `CommandSource` 已释放，`reply.is_finished` 仍为 `true`。\n- 若命令回调函数执行结束后 `CommandSource` 未被释放，则不保证能收到全部消息，且在 `timeout` 毫秒后的消息会被丢弃，以下为可能的技术细节：\n  - 命令回调函数将 `CommandSource` 放到了新的线程，命令回调函数返回后仍然通过 `CommandSource.reply` 回复消息。\n  - 命令回调函数创建了 `CommandSource` 的作用域外部的应用，如将 `CommandSource` 放到了全局列表，且后续有其他方法通过 `CommandSource.reply` 回复消息。\n\n#### reply 结构\n\n| 字段 | 类型 | 说明 |\n| - | - | - |\n| `id` | int | 回复 ID |\n| `is_finished` | bool | 是否返回了命令的全部回复。`true` 表示一定已收集全部回复，`false` 表示不保证回复完整性 |\n| `messages` | list[str] | 回复消息 |\n\n#### 错误码\n\n| 状态码 | 说明 |\n| - | - |\n| `401` | Token 无效 |\n\n## 在线调试\n\n启动 MCDR 后访问 `http://<服务器IP>:8080/mcdr_command_http_api/docs` 可使用 Swagger UI 在线测试接口。\n",
+    "readme_url": "https://raw.githubusercontent.com/AnzhiZhang/MCDReforgedPlugins/main/src/mcdr_command_http_api/README.md",
+    "license": {
+      "key": "gpl-3.0",
+      "name": "GNU General Public License v3.0",
+      "spdx_id": "GPL-3.0",
+      "url": "https://api.github.com/licenses/gpl-3.0"
+    }
+  },
+  "update_report": {
+    "failures": [],
+    "warnings": []
+  }
+}
